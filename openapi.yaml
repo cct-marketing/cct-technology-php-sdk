@@ -65,6 +65,40 @@ paths:
         '401':
           $ref: '#/components/responses/UnauthorizedError'
 
+  /customers/agencies:
+    get:
+      tags:
+        - Customers
+      summary: List all active agencies
+      description: |
+        Retrieve every active agency. Needs the `isCampaignWizardApi` permission on the API user.
+        In the PHP SDK this is `CustomerClient::agencies()`.
+      operationId: listAgencies
+      servers:
+        - url: https://tool.cct-marketing.com/api-v2
+          description: Monolith - Production
+        - url: https://staging.cct-marketing.com/api-v2
+          description: Monolith - Staging
+      responses:
+        '200':
+          description: Successful response, in the order the API returns the agencies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AgencySummary'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          description: The API user lacks the `isCampaignWizardApi` permission
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /customers/{customerId}/campaign-flows/products:
     get:
       tags:
@@ -420,6 +454,26 @@ components:
           type: string
           format: email
           description: Contact email
+
+    AgencySummary:
+      type: object
+      required:
+        - id
+        - name
+        - trading_name
+      properties:
+        id:
+          type: string
+          format: uuid
+          nullable: true
+          description: Agency unique identifier, null when the agency has no uuid
+        name:
+          type: string
+          description: Agency name
+        trading_name:
+          type: string
+          nullable: true
+          description: Agency trading name
 
     CampaignFlowProduct:
       type: object
