@@ -23,9 +23,10 @@ For more comprehensive information, please visit the documentation at https://cc
 `customerClient()->agencies()` returns every active agency (`GET /api-v2/customers/agencies`) as an
 `AgenciesResult` collection of `AgencySummary` items, in the order the API returns them. Each item has
 `id` (`?AgencyId`, null when the agency has no uuid), `name` (`Name`) and `tradingName` (`?Name`).
-The API user needs the `isCampaignWizardApi` permission; without it the call throws
-`InvalidStatusCodeException` (403), like any other non-200 response. See
-[examples/Customers/ListAgencies.php](examples/Customers/ListAgencies.php).
+The API user needs the `isCampaignWizardApi` permission. Failures raise the same exceptions as `list()`:
+`InvalidStatusCodeException` for any non-200 status (403 without the permission, 400, 500), the
+`ApiRequestException` family for a transport failure, `SerializationErrorException` for an item that does not fit
+(a non-UUID id or a null name), and a `TypeError` for a 200 body of `null`.
 
 ## Development
 ```bash
