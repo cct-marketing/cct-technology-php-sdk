@@ -12669,26 +12669,6 @@ class OptimizedMapper implements ObjectMapper
         \assert($object instanceof \CCT\SDK\Customer\Response\Agencies\AgencySummary);
         $result = [];
 
-        $toArray = $object->toArray();
-        static $toArraySerializer0;
-
-        if ($toArraySerializer0 === null) {
-            $toArraySerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
-));
-        }
-        
-        $toArray = $toArraySerializer0->serialize($toArray, $this);
-        after_toArray:        $result['to_array'] = $toArray;
-
-        
-        $__toString = $object->__toString();
-        after___toString:        $result['__to_string'] = $__toString;
-
-        
-        $toString = $object->toString();
-        after_toString:        $result['to_string'] = $toString;
-
-        
         $id = $object->id;
 
         if ($id === null) {

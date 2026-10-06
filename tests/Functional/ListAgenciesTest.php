@@ -6,8 +6,12 @@ namespace CCT\SDK\Tests\Functional;
 
 use CCT\SDK\Customer\Response\Agencies\AgencySummary;
 use CCT\SDK\Customer\Response\AgenciesResult;
+use CCT\SDK\Exception\ApiRequestException;
 use CCT\SDK\Exception\InvalidStatusCodeException;
+use CCT\SDK\Exception\SerializationErrorException;
+use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 
@@ -92,9 +96,16 @@ final class ListAgenciesTest extends TestCase
     {
         $client = $this->clientFor(new Response(200, [], 'null'));
 
-        $this->expectException(\TypeError::class);
-
-        $client->customerClient()->agencies();
+        // L-1: "a 200 body of `null` fails". The SDK has no dedicated exception for it:
+        // AbstractServiceClient::sendJsonRequest() is typed `: array`, so PHP raises a TypeError.
+        // Whatever the type, it must never be turned into an empty collection.
+        try {
+            $client->customerClient()->agencies();
+            $this->fail('A 200 null body must throw');
+        } catch (\TypeError $exception) {
+            $this->assertStringContainsString('sendJsonRequest', $exception->getMessage());
+            $this->assertStringContainsString('must be of type array, null returned', $exception->getMessage());
+        }
     }
 
     public function testNonJsonBodyThrowsJsonException(): void
@@ -106,22 +117,74 @@ final class ListAgenciesTest extends TestCase
         $client->customerClient()->agencies();
     }
 
-    public function testNonUuidIdFailsDeserialisation(): void
+    public function testTransportFailureThrowsApiRequestException(): void
     {
-        $client = $this->clientFor(new Response(200, [], '[{"id":"nope","name":"A","trading_name":null}]'));
+        $client = (new CCTClientMockFactory())->createClientWithMock(
+            new MockHandler([new ConnectException('down', new Request('GET', '/api-v2/customers/agencies'))])
+        );
 
-        $this->expectException(\Throwable::class);
+        $this->expectException(ApiRequestException::class);
 
         $client->customerClient()->agencies();
     }
 
-    public function testNullNameFailsDeserialisation(): void
+    /**
+     * @dataProvider invalidItemProvider
+     */
+    public function testInvalidItemFailsLikeList(string $agenciesBody, string $listBody): void
     {
-        $client = $this->clientFor(new Response(200, [], '[{"id":null,"name":null,"trading_name":null}]'));
+        $listException = null;
+        try {
+            $this->clientFor(new Response(200, [], $listBody))->customerClient()->list();
+        } catch (\Throwable $exception) {
+            $listException = $exception;
+        }
+        $this->assertInstanceOf(SerializationErrorException::class, $listException);
 
-        $this->expectException(\Throwable::class);
+        $this->expectException(SerializationErrorException::class);
 
-        $client->customerClient()->agencies();
+        $this->clientFor(new Response(200, [], $agenciesBody))->customerClient()->agencies();
+    }
+
+    public static function invalidItemProvider(): iterable
+    {
+        yield 'non-uuid id' => [
+            '[{"id":"nope","name":"A","trading_name":null}]',
+            '[{"id":"nope","name":"A","trading_name":null,"customers":[]}]',
+        ];
+        yield 'null name' => [
+            '[{"id":"5d2a7c90-1e4f-4b3a-b6d8-9f0e2c1a7b35","name":null,"trading_name":null}]',
+            '[{"id":"5d2a7c90-1e4f-4b3a-b6d8-9f0e2c1a7b35","name":null,"trading_name":null,"customers":[]}]',
+        ];
+    }
+
+    public function testItemAndCollectionSerialisationDoesNotRecurse(): void
+    {
+        $result = $this->clientFor(new Response(200, [], $this->fixture()))->customerClient()->agencies();
+        $items = $result->items();
+
+        $this->assertSame(
+            ['id' => '5d2a7c90-1e4f-4b3a-b6d8-9f0e2c1a7b35', 'name' => 'SFast Agency', 'trading_name' => 'Svensk Fast'],
+            $items[0]->toArray()
+        );
+        $this->assertSame(['id' => null, 'name' => 'Agency Without Uuid', 'trading_name' => null], $items[1]->toArray());
+        $this->assertSame(
+            '{"id":null,"name":"Agency Without Uuid","trading_name":null}',
+            $items[1]->toString()
+        );
+        $this->assertSame($items[1]->toString(), (string) $items[1]);
+
+        $this->assertTrue($items[0]->equals(clone $items[0]));
+        $this->assertFalse($items[0]->equals($items[1]));
+
+        $array = $result->toArray();
+        $this->assertCount(4, $array);
+        $this->assertSame($items[0]->toArray(), $array[0]);
+        $this->assertSame('3bb4edd6-0a1b-4c2d-8e3f-4a5b6c7d8e9f', $array[2]['id']);
+        $this->assertSame($array, json_decode($result->toString(), true));
+        $this->assertSame($result->toString(), (string) $result);
+        $this->assertTrue($result->contains($items[2]));
+        $this->assertTrue($result->equals(AgenciesResult::fromArray($result->toArray())));
     }
 
     /**
