@@ -1,0 +1,22 @@
+[
+  {
+    "id": "5d2a7c90-1e4f-4b3a-b6d8-9f0e2c1a7b35",
+    "name": "SFast Agency",
+    "trading_name": "Svensk Fast"
+  },
+  {
+    "id": null,
+    "name": "Agency Without Uuid",
+    "trading_name": null
+  },
+  {
+    "id": "3BB4EDD6-0A1B-4C2D-8E3F-4A5B6C7D8E9F",
+    "name": "Hjem.no Notar Agency",
+    "trading_name": ""
+  },
+  {
+    "id": "409cee5f-1111-4222-8333-444455556666",
+    "name": "",
+    "trading_name": "Third Trading"
+  }
+]
