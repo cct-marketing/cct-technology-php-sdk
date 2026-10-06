@@ -54,6 +54,24 @@ final class ListAgenciesTest extends TestCase
         $this->assertNull($item->tradingName);
     }
 
+    public function testAgencyWithNullIdKeepsItsNameAndTradingName(): void
+    {
+        $fixture = json_decode($this->fixture(), true);
+        $expected = $fixture[1];
+        $this->assertNull($expected['id']);
+        $this->assertSame('Agency Without Uuid', $expected['name']);
+
+        $result = $this->clientFor(new Response(200, [], $this->fixture()))->customerClient()->agencies();
+
+        $this->assertSame(4, $result->count());
+        $item = $result->items()[1];
+        $this->assertInstanceOf(AgencySummary::class, $item);
+        $this->assertNull($item->id);
+        $this->assertSame($expected['name'], $item->name->toString());
+        $this->assertNull($expected['trading_name']);
+        $this->assertNull($item->tradingName);
+    }
+
     public function testIdIsTheCanonicalLowercaseUuid(): void
     {
         $result = $this->clientFor(new Response(200, [], $this->fixture()))->customerClient()->agencies();
