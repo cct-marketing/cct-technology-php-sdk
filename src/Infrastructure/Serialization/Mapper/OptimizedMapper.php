@@ -131,6 +131,8 @@ class OptimizedMapper implements ObjectMapper
                 'CCT\SDK\Customer\Data\AgencyId' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️AgencyId($payload),
                 'CCT\SDK\Customer\Data\CustomerId' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️CustomerId($payload),
                 'CCT\SDK\Customer\Data\Name' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️Name($payload),
+                'CCT\SDK\Customer\Response\AgenciesResult' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️AgenciesResult($payload),
+                'CCT\SDK\Customer\Response\Agencies\AgencySummary' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️Agencies⚡️AgencySummary($payload),
                 'CCT\SDK\Customer\Response\ListResult' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️ListResult($payload),
                 'CCT\SDK\Customer\Response\List\Agency' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️List⚡️Agency($payload),
                 'CCT\SDK\Customer\Response\List\Customer' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️List⚡️Customer($payload),
@@ -6758,6 +6760,158 @@ class OptimizedMapper implements ObjectMapper
     }
 
         
+    private function hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️AgenciesResult(array $payload): \CCT\SDK\Customer\Response\AgenciesResult
+    {
+        $properties = []; 
+        $missingFields = [];
+        try {
+            $value = $payload['items'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'items';
+                goto after_items;
+            }
+
+            if (is_array($value[array_key_first($value)] ?? false)) {
+                try {
+                    $this->hydrationStack[] = 'items';
+                    $value = $this->hydrateObjects('CCT\SDK\Customer\Response\Agencies\AgencySummary', $value)->toArray();
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['items'] = $value;
+
+            after_items:
+
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\AgenciesResult', $exception, stack: $this->hydrationStack);
+        }
+
+        if (count($missingFields) > 0) {
+            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Customer\Response\AgenciesResult::class, $missingFields, stack: $this->hydrationStack);
+        }
+
+        try {
+            return new \CCT\SDK\Customer\Response\AgenciesResult(...$properties);
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\AgenciesResult', $exception, stack: $this->hydrationStack);
+        }
+    }
+
+        
+    private function hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️Agencies⚡️AgencySummary(array $payload): \CCT\SDK\Customer\Response\Agencies\AgencySummary
+    {
+        $properties = []; 
+        $missingFields = [];
+        try {
+            $value = $payload['id'] ?? null;
+
+            if ($value === null) {
+                $properties['id'] = null;
+                goto after_id;
+            }
+
+            static $idCaster1;
+
+            if ($idCaster1 === null) {
+                $idCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Customer\\Data\\AgencyId',
+));
+            }
+
+            $value = $idCaster1->cast($value, $this);
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'id';
+                    $value = $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️AgencyId($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['id'] = $value;
+
+            after_id:
+
+            $value = $payload['name'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'name';
+                goto after_name;
+            }
+
+            static $nameCaster1;
+
+            if ($nameCaster1 === null) {
+                $nameCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Customer\\Data\\Name',
+));
+            }
+
+            $value = $nameCaster1->cast($value, $this);
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'name';
+                    $value = $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️Name($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['name'] = $value;
+
+            after_name:
+
+            $value = $payload['trading_name'] ?? null;
+
+            if ($value === null) {
+                $properties['tradingName'] = null;
+                goto after_tradingName;
+            }
+
+            static $tradingNameCaster1;
+
+            if ($tradingNameCaster1 === null) {
+                $tradingNameCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Customer\\Data\\Name',
+));
+            }
+
+            $value = $tradingNameCaster1->cast($value, $this);
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'tradingName';
+                    $value = $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️Name($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['tradingName'] = $value;
+
+            after_tradingName:
+
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\Agencies\AgencySummary', $exception, stack: $this->hydrationStack);
+        }
+
+        if (count($missingFields) > 0) {
+            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Customer\Response\Agencies\AgencySummary::class, $missingFields, stack: $this->hydrationStack);
+        }
+
+        try {
+            return new \CCT\SDK\Customer\Response\Agencies\AgencySummary(...$properties);
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\Agencies\AgencySummary', $exception, stack: $this->hydrationStack);
+        }
+    }
+
+        
     private function hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️ListResult(array $payload): \CCT\SDK\Customer\Response\ListResult
     {
         $properties = []; 
@@ -9107,6 +9261,8 @@ class OptimizedMapper implements ObjectMapper
             'CCT\SDK\Customer\Data\AgencyId' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Data⚡️AgencyId($object),
             'CCT\SDK\Customer\Data\CustomerId' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Data⚡️CustomerId($object),
             'CCT\SDK\Customer\Data\Name' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Data⚡️Name($object),
+            'CCT\SDK\Customer\Response\AgenciesResult' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️AgenciesResult($object),
+            'CCT\SDK\Customer\Response\Agencies\AgencySummary' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️Agencies⚡️AgencySummary($object),
             'CCT\SDK\Customer\Response\ListResult' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️ListResult($object),
             'CCT\SDK\Customer\Response\List\Agency' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️List⚡️Agency($object),
             'CCT\SDK\Customer\Response\List\Customer' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️List⚡️Customer($object),
@@ -12481,6 +12637,103 @@ class OptimizedMapper implements ObjectMapper
         
         $value = $object->value;
         after_value:        $result['value'] = $value;
+
+
+        return $result;
+    }
+
+
+    private function serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️AgenciesResult(mixed $object): mixed
+    {
+        \assert($object instanceof \CCT\SDK\Customer\Response\AgenciesResult);
+        $result = [];
+
+        $items = $object->items();
+        static $itemsSerializer0;
+
+        if ($itemsSerializer0 === null) {
+            $itemsSerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
+));
+        }
+        
+        $items = $itemsSerializer0->serialize($items, $this);
+        after_items:        $result['items'] = $items;
+
+
+        return $result;
+    }
+
+
+    private function serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️Agencies⚡️AgencySummary(mixed $object): mixed
+    {
+        \assert($object instanceof \CCT\SDK\Customer\Response\Agencies\AgencySummary);
+        $result = [];
+
+        $toArray = $object->toArray();
+        static $toArraySerializer0;
+
+        if ($toArraySerializer0 === null) {
+            $toArraySerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
+));
+        }
+        
+        $toArray = $toArraySerializer0->serialize($toArray, $this);
+        after_toArray:        $result['to_array'] = $toArray;
+
+        
+        $__toString = $object->__toString();
+        after___toString:        $result['__to_string'] = $__toString;
+
+        
+        $toString = $object->toString();
+        after_toString:        $result['to_string'] = $toString;
+
+        
+        $id = $object->id;
+
+        if ($id === null) {
+            goto after_id;
+        }
+        static $idSerializer0;
+
+        if ($idSerializer0 === null) {
+            $idSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Customer\\Data\\AgencyId',
+));
+        }
+        
+        $id = $idSerializer0->serialize($id, $this);
+        after_id:        $result['id'] = $id;
+
+        
+        $name = $object->name;
+        static $nameSerializer0;
+
+        if ($nameSerializer0 === null) {
+            $nameSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Customer\\Data\\Name',
+));
+        }
+        
+        $name = $nameSerializer0->serialize($name, $this);
+        after_name:        $result['name'] = $name;
+
+        
+        $tradingName = $object->tradingName;
+
+        if ($tradingName === null) {
+            goto after_tradingName;
+        }
+        static $tradingNameSerializer0;
+
+        if ($tradingNameSerializer0 === null) {
+            $tradingNameSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Customer\\Data\\Name',
+));
+        }
+        
+        $tradingName = $tradingNameSerializer0->serialize($tradingName, $this);
+        after_tradingName:        $result['trading_name'] = $tradingName;
 
 
         return $result;
