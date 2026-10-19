@@ -4,6 +4,35 @@ info:
   description: |
     CCT Technology API for managing advertising campaigns across multiple platforms.
     This API allows you to create, manage, and analyze campaigns on Facebook, Google, LinkedIn, and Twitter.
+
+    Customer reads and flow-definition support target upcoming SDK 0.2.18, which is not released yet.
+    The SDK supports PHP >= 8.1; its tests have only been exercised on PHP 8.3 and 8.4.
+    Provider membership/order and protected-payload evidence, remaining monolith authorization observations,
+    full Campaign Wizard error captures, deployed SDK-token access/reachability and fresh/shared scope outcomes
+    are separate outstanding integration obligations, not closed by documentation or mocks.
+
+    SDK customer_host and campaign_wizard_host values are origins without route prefixes. SDK monolith calls
+    add /api-v2; monolith operation servers here already include it. An explicit non-null campaign_wizard_host
+    applies to both flow methods. Null/omitted host uses the mode default; null/omitted mode is SANDBOX.
+    Campaign Wizard defaults are https://cw-api-staging.cct.marketing (SANDBOX) and https://cw-api.cct.marketing
+    (LIVE); customer defaults are https://staging.cct-marketing.com and https://tool.cct-marketing.com respectively.
+    Empty-string hosts retain existing validation and are not null aliases. Existing provider operation servers
+    are preserved; no runtime reachability or deployed authorization is inferred from their URLs.
+
+    See README.md for SDK member types, precise exceptions and the exhaustive Category match upgrade note.
+    The three new SDK methods classify actual 404 before reading any body as NotFoundException (an
+    ApiRequestException implementing ApiExceptionInterface), other non-200 as InvalidStatusCodeException,
+    transport failures as ApiRequestException, and malformed/invalid required successful data as
+    SerializationErrorException preserving cause. Caller-created invalid value objects and programming errors
+    are outside normalization. Existing methods retain their exception behavior, including applicable escaping
+    JsonException/assertion failures; no universal ApiExceptionInterface guarantee is made.
+
+    Roll out provider first, SDK next, dependent consumer last after target authentication checks. Both ET-7370
+    and ET-7371 must be merged before a v0.2.18 tag; required verification, later Test Report and release
+    authorization remain outstanding. No merge/deployment/release chronology is claimed. Roll back by disabling
+    dependent consumer use and returning it to the previous SDK first; revert provider additions only once no
+    enabled consumer relies on them. Missing old-provider routes do not guarantee 404 (actual 500 remains a
+    status error); old successful detail lacking required additions fails serialization, never partial success.
   version: 1.0.0
   contact:
     name: CCT Marketing
@@ -99,12 +128,238 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /customers/agencies/{agencyUuid}/customers:
+    get:
+      tags:
+        - Customers
+      summary: List all qualifying customers of an agency
+      description: |
+        Bodyless GET. CustomerClient::agencyCustomers(AgencyId $agencyId): AgencyCustomersResult
+        returns an iterable of existing CCT\SDK\Customer\Response\List\Customer items with readonly
+        public $id (CustomerId), $name (Name), $tradingName (?Name), not new getters.
+        Returns every active, UUID-bearing, non-agency child without pagination or truncation.
+        Provider order is name ASC, then UUID ASC for ties with existing name collation; SDK preserves it.
+        A known agency with no qualifying children returns []; a deactivated agency remains addressable.
+        Needs isCampaignWizardApi; permitted callers are not limited to their own linked agencies.
+        One malformed row fails the entire SDK call, not a partial list. Each GET reads current state.
+        An actual 404 becomes NotFoundException regardless of error body; no missing-route 404 guarantee.
+        Actual other non-200 statuses become InvalidStatusCodeException; transport becomes ApiRequestException;
+        malformed JSON or invalid/missing required 200 fields become SerializationErrorException preserving cause.
+        No retry or empty fallback is introduced.
+      operationId: listAgencyCustomers
+      servers:
+        - url: https://tool.cct-marketing.com/api-v2
+          description: Monolith - Production
+        - url: https://staging.cct-marketing.com/api-v2
+          description: Monolith - Staging
+      parameters:
+        - name: agencyUuid
+          in: path
+          required: true
+          description: Agency UUID, not a legacy numeric id; unknown or non-agency UUID returns 404
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Complete ordered bare array, including an empty array when no children qualify
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AgencyCustomer'
+              example:
+                - id: '11111111-1111-4111-8111-111111111111'
+                  name: Example Customer
+                  trading_name: null
+        '403':
+          description: Authenticated user lacks isCampaignWizardApi; message wording is not an SDK dependency
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerReadError'
+        '404':
+          description: Unknown or non-agency UUID; SDK classifies the actual status before inspecting any body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerReadError'
+        default:
+          description: |
+            Other actual non-200 responses are status errors; no error envelope is guaranteed here.
+            Anonymous behavior follows the existing agencies guard. Historical local existing-route
+            HTTP 500 differed from the source's thrown 403; new-route/deployed/other Accept outcomes
+            remain unverified. Authenticated role-denial 403 is a separate case. No 401 schema is invented.
+
+  /customers/view:
+    get:
+      tags:
+        - Customers
+      summary: Read customer detail with references, length unit and currency
+      description: |
+        Bodyless GET. CustomerClient::get(CustomerId $customerId): CustomerDetail reads the existing
+        view endpoint, adding only top-level external_references, length_unit and currency to that view.
+        Existing view keys remain unchanged; campaign customer fragments and by-external-id payloads
+        do not gain these fields. The schema is the SDK-required subset, not the entire provider object.
+        Required-but-nullable fields must exist. Missing/malformed data fails the whole detail, including
+        old-provider successful responses missing additions; no partial or empty success is fabricated.
+        SDK detail getters are id(): CustomerId, name(): Name, tradingName(): ?Name, agencyId(): ?AgencyId,
+        externalReferences(): ExternalReferences, lengthUnit(): LengthUnit, currency(): CampaignFlow\Data\Currency.
+        Actual 404 becomes NotFoundException before body inspection, other non-200 InvalidStatusCodeException,
+        transport ApiRequestException; malformed/invalid required 200 data SerializationErrorException preserving cause.
+        Each GET is independent; a customer disappearing after listing can produce 404, not a cached snapshot.
+      operationId: getCustomer
+      servers:
+        - url: https://tool.cct-marketing.com/api-v2
+          description: Monolith - Production
+        - url: https://staging.cct-marketing.com/api-v2
+          description: Monolith - Staging
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: Customer UUID; neither empty nor absent is a valid SDK request
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Existing customer view with required additions; example is illustrative, not a full captured payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerDetail'
+              example:
+                uuid: '11111111-1111-4111-8111-111111111111'
+                name: Example Customer
+                trading_name: null
+                agency_uuid: '22222222-2222-4222-8222-222222222222'
+                external_references:
+                  - id: 10
+                    customer_id: 20
+                    external_id: '00020'
+                    external_app_id: null
+                    external_app_name: null
+                length_unit: km
+                currency: TYR
+        '400':
+          description: Existing caught-exception response, not a new missing-id validation guarantee
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerReadError'
+        '403':
+          description: Authenticated user lacks isCampaignWizardApi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerReadError'
+        '404':
+          description: Unknown customer; SDK NotFoundException is independent of body spelling or encoding
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerReadError'
+        default:
+          description: |
+            Other actual non-200 responses remain status errors. Existing unauthenticated behavior is
+            unchanged; historical local missing-token HTTP 500 is not the source's thrown 403 or the
+            authenticated role-denial response. Deployed/other Accept outcomes remain unverified and
+            no universal authentication error schema is asserted.
+
+  /campaign-flow/{flowUuid}:
+    get:
+      tags:
+        - Campaign Flows
+      summary: Read the complete latest campaign flow definition
+      description: |
+        Bodyless GET. CampaignFlowClient::get(CampaignFlowId $flowId): CampaignFlowDefinition.
+        Requests the latest definition, including draft state, not a published-only or version-specific route.
+        Typed getters are id(): CampaignFlowId, name(): string, state(): string, category(): Category,
+        rawCategory(): string, version(): int, currency(): ?string, raw(): array and toArray(): array.
+        Name is the flow display name, not a product key. settings.currency must exist and be an unrestricted
+        string or null; no detail-currency syntax, length, catalog or scale rule applies here.
+        Both raw accessors retain the entire associative decoded JSON object array, including unknown keys,
+        nulls, array order, floats and recursively nested sections/widgets/products/settings. They do not
+        reconstruct from typed fields or impose the example's widget inventory. Equality is of decoded
+        values, not JSON whitespace/escape spelling.
+        Repeat GETs can return newer versions and are not an atomic snapshot with the product list.
+        Actual 404 becomes NotFoundException before any body is read, other non-200 InvalidStatusCodeException,
+        transport ApiRequestException, malformed JSON/invalid required 200 summary SerializationErrorException
+        preserving cause. Complete CW error bodies and deployed SDK-token acceptance remain unverified.
+      operationId: getCampaignFlowDefinition
+      servers:
+        - url: https://cw-api.cct.marketing
+          description: Campaign Wizard - Production
+        - url: https://cw-api-staging.cct.marketing
+          description: Campaign Wizard - Staging
+      parameters:
+        - name: flowUuid
+          in: path
+          required: true
+          description: Flow UUID, not a product key, flow name or version
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Complete latest definition with a strictly validated summary and otherwise unrestricted raw content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CampaignFlowDefinition'
+              example:
+                uuid: '33333333-3333-4333-8333-333333333333'
+                name: Example Flow
+                state: draft
+                category: future-category
+                version: 2
+                settings:
+                  currency: null
+                  future_setting: 1.25
+                sections:
+                  - contents:
+                      - widget_name: example_widget
+                        settings:
+                          optional_value: null
+                          nested_values: [2, 1]
+                future_key: retained
+        '401':
+          description: Reported deployed anonymous failure; complete body is unverified and opaque to the SDK
+        '403':
+          description: If received, InvalidStatusCodeException; no canonical CW error body is asserted
+        '404':
+          description: |
+            Unknown-flow 404 is code-backed, not a deployed observation. Any actual 404, including HTML
+            or malformed JSON, maps to NotFoundException. Complete wire error body remains unverified.
+        default:
+          description: Other actual non-200 statuses, including 204 and 5xx, raise InvalidStatusCodeException; error body opaque
+
   /customers/{customerId}/campaign-flows/products:
     get:
       tags:
         - Campaign Flows
       summary: List campaign products
-      description: Get available campaign flow products for a specific customer
+      description: |
+        Existing CampaignFlowClient::list(CustomerId $customerId): ListResponse; bodyless GET, no query,
+        paging or category filter. Returns products, not flow summaries; product name is a key, not the
+        flow display name/version. Retains the existing item constructor and public readonly id, name,
+        label, pricing, category, settings, periodSettings properties. Category-only tolerance
+        maps unknown strings (including empty text) to UNKNOWN and retains exact rawCategory(): string,
+        including literal unknown. Missing/null/non-string category and all other invalid required data
+        still fail the whole call; no product skipping, skipped(), partial results or optional-field relaxation.
+        Existing Currency remains max-length-only; pricing types, integer prices, VAT 1..100 and nested
+        settings/period validation remain strict.
+        Existing exception behavior stays unchanged, including InvalidStatusCodeException for every
+        non-200 (also 404), ApiRequestException for transport, an escaping JsonException for malformed JSON,
+        and SerializationErrorException for invalid successful data. A nested product validation failure
+        (for example VAT outside 1..100 or an overlong currency) surfaces as SerializationErrorException with
+        CCT\SDK\Infrastructure\Assert\Exception\AssertionFailedException as the root cause.
+        This method is not covered by the three new methods' successful-response normalization.
+        Explicit campaign_wizard_host and existing SANDBOX/LIVE defaults apply to this and flow get().
+        The customer path adds customer_<customerUuid> alongside cct-api; later nonmatching paths may
+        retain shared scope. Fresh/shared outcome comparisons and deployed scoped-token access are pending.
       operationId: listCampaignFlowProducts
       servers:
         - url: https://cw-api.cct.marketing
@@ -123,9 +378,13 @@ paths:
                 items:
                   $ref: '#/components/schemas/CampaignFlowProduct'
         '401':
-          $ref: '#/components/responses/UnauthorizedError'
+          description: Reported deployed token failure; complete CW error body remains unverified and opaque
+        '403':
+          description: Observed local missing/malformed-token failure; complete CW error body remains unverified and opaque
         '404':
-          $ref: '#/components/responses/NotFoundError'
+          description: If received, existing InvalidStatusCodeException, not the new NotFoundException; body opaque
+        default:
+          description: Every other actual non-200 is InvalidStatusCodeException; no new provider status or error schema asserted
 
   /customers/{customerId}/campaigns/start:
     post:
@@ -475,44 +734,205 @@ components:
           nullable: true
           description: Agency trading name
 
-    CampaignFlowProduct:
+    AgencyCustomer:
       type: object
+      required: [id, name, trading_name]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Customer UUID, not agency UUID or legacy numeric id
+        name:
+          type: string
+        trading_name:
+          type: string
+          nullable: true
+          description: "Required key; the agency's trading name. null means the agency has no trading name."
+
+    CustomerDetail:
+      type: object
+      additionalProperties: true
+      description: |
+        SDK-required projection of the existing view, not the full HTTP object. All prior view fields
+        remain unchanged. Required-nullable keys are present even when null. No new fields are added
+        to campaign customer fragments or by-external-id responses. No partial detail on malformed data.
+      required: [uuid, name, trading_name, agency_uuid, external_references, length_unit, currency]
       properties:
         uuid:
           type: string
           format: uuid
-          description: Campaign flow unique identifier
         name:
           type: string
-          description: Product name
-        category:
+        trading_name:
           type: string
-          description: Product category
-        pricing:
-          $ref: '#/components/schemas/Pricing'
-        settings:
-          type: object
-          description: Product settings
-
-    Pricing:
-      type: object
-      properties:
+          nullable: true
+          description: 'Required key; the existing detail view returns "CCT" when the agency has no trading name (contract rev 4). Type stays nullable.'
+        agency_uuid:
+          type: string
+          format: uuid
+          nullable: true
+          description: Required key; null is valid, including an agency's own detail
+        external_references:
+          type: array
+          description: All references; [] when absent in the database, never null/missing; preserve duplicates/order, no preference
+          items:
+            $ref: '#/components/schemas/CustomerExternalReference'
+        length_unit:
+          type: string
+          enum: [km, mi]
+          description: Client's own unit; LengthUnit::KM or LengthUnit::MI, no conversion
         currency:
           type: string
-          example: "EUR"
-          description: Currency code (ISO 4217)
-        vat:
-          type: number
-          format: float
-          example: 21.0
-          description: VAT percentage
-        exclude_vat:
-          type: boolean
-          description: Whether VAT is excluded
-        pricing_type:
+          minLength: 3
+          maxLength: 3
+          pattern: '^[A-Z]{3}$'
+          example: TYR
+          description: |
+            Stored own symbol or agency fallback. Exactly three uppercase ASCII letters at this
+            detail-only boundary, no normalization (TYR stays TYR), ISO-membership lookup, scale,
+            exponent, catalog or FX guarantee. Shared CampaignFlow\Data\Currency remains unchanged.
+
+    CustomerExternalReference:
+      type: object
+      required: [id, customer_id, external_id, external_app_id, external_app_name]
+      description: |
+        Every reference, even when application metadata is null. Provider order is numeric id ASC;
+        SDK preserves received order and duplicates. Native integers are required without a new
+        positive-only restriction. Required-nullable keys cannot be omitted. No preferred integration.
+      properties:
+        id:
+          type: integer
+          description: 'Reference id; SDK id(): int'
+        customer_id:
+          type: integer
+          description: Required wire-only legacy numeric customer id, not UUID; no new SDK accessor
+        external_id:
           type: string
-          enum: [fixed, flexible]
-          description: Type of pricing
+          example: '00020'
+          description: 'Exact text including leading zeroes; SDK externalId(): string'
+        external_app_id:
+          type: integer
+          nullable: true
+          description: 'Required key; SDK externalAppId(): ?int'
+        external_app_name:
+          type: string
+          nullable: true
+          description: 'Required key; SDK externalAppName(): ?string; null never drops the reference'
+
+    CustomerReadError:
+      type: object
+      required: [message]
+      description: Existing monolith action-level error; message wording is illustrative, not used for SDK classification
+      properties:
+        message:
+          type: string
+
+    CampaignFlowDefinition:
+      type: object
+      additionalProperties: true
+      required: [uuid, name, state, category, version, settings]
+      description: |
+        Strict typed summary plus complete decoded raw object. raw() and toArray() return the full
+        associative decoded array, not a reduced schema projection. Preserve all unknown keys, nulls,
+        floats, ordering and nested contents, settings, products and widgets. No particular sections,
+        widgets or template business rules are required. Latest draft/published definition, not snapshot.
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          description: 'SDK id(): CampaignFlowId'
+        name:
+          type: string
+          description: Flow display name; not the list product key
+        state:
+          type: string
+          enum: [draft, published]
+        category:
+          $ref: '#/components/schemas/CampaignFlowCategory'
+        version:
+          type: integer
+          description: Actual returned version; no invented positive-only restriction
+        settings:
+          type: object
+          additionalProperties: true
+          required: [currency]
+          properties:
+            currency:
+              type: string
+              nullable: true
+              description: Required key, unrestricted string or null; no detail-currency syntax, length, catalog or scale rule
+
+    CampaignFlowCategory:
+      type: string
+      description: |
+        Known values remain default, reactivate, sold, branding, lead, project, project-reactivate,
+        recruitment, recruitment-reactivate, lead-reactivate. Add CONVERTED_SOLD=converted-sold,
+        CONVERTED_BRANDING=converted-branding, ADVERTISE_ABROAD=advertise-abroad, ADS_APPROVAL=ads_approval,
+        CAMPAIGN_MANAGEMENT=campaign_management, CLIENT_EDIT_FLOW=client_edit_flow and UNKNOWN=unknown.
+        Update exhaustive Category matches before upgrading. Unknown strings, including empty text,
+        map to UNKNOWN; rawCategory() retains exact text even for known or literal unknown values.
+        Missing/null/non-string is invalid; no global enum fallback, skipping or other-field relaxation.
+
+    CampaignFlowProduct:
+      type: object
+      additionalProperties: true
+      required: [id, name, label, pricing, category, settings, period_settings]
+      description: Existing product wire shape; category tolerance alone changes, other required fields remain strict
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: CampaignFlowId used for flow-definition get(); wire key is id, not uuid
+        name:
+          type: string
+          description: Product key, not flow display name
+        label:
+          type: string
+        category:
+          $ref: '#/components/schemas/CampaignFlowCategory'
+        pricing:
+          type: array
+          items:
+            $ref: '#/components/schemas/CampaignFlowProductPrice'
+        settings:
+          type: object
+          required: [currency, vat, exclude_vat]
+          properties:
+            currency:
+              type: string
+              maxLength: 3
+              description: Existing shared Currency maximum-length-only validation, not the customer-detail rule
+            vat:
+              type: integer
+              minimum: 1
+              maximum: 100
+            exclude_vat:
+              type: object
+              required: [enabled]
+              properties:
+                enabled:
+                  type: boolean
+        period_settings:
+          type: object
+          required: [min_offset_in_days, max_length_in_days, default_length_in_days]
+          properties:
+            min_offset_in_days:
+              type: integer
+            max_length_in_days:
+              type: integer
+            default_length_in_days:
+              type: integer
+
+    CampaignFlowProductPrice:
+      type: object
+      required: [type, price]
+      properties:
+        type:
+          type: string
+          enum: [media_spending, setup_fee]
+        price:
+          type: integer
+          description: Existing monetary minor units, no new range policy
 
     StartCampaignRequest:
       type: object

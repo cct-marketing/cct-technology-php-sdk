@@ -7,12 +7,17 @@ namespace CCT\SDK\Client;
 use CCT\SDK\Client\Options\Options;
 use CCT\SDK\Exception\ApiRequestException;
 use CCT\SDK\Exception\InvalidStatusCodeException;
+use CCT\SDK\Exception\NotFoundException;
+use CCT\SDK\Exception\SerializationErrorException;
+use CCT\SDK\Infrastructure\Assert\Exception\AssertionFailedException;
 use CCT\SDK\Infrastructure\ValueObject\AbstractUrlOption;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\RequestOptions;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Message\MessageInterface;
+use Psr\Http\Message\ResponseInterface;
+use Ramsey\Uuid\Exception\InvalidUuidStringException;
 
 abstract class AbstractServiceClient
 {
@@ -58,6 +63,31 @@ abstract class AbstractServiceClient
         }
 
         return $response;
+    }
+
+    /**
+     * @template T
+     *
+     * @param callable(mixed): T $factory Internal response factory; receives objects and lists distinctly.
+     *
+     * @return T
+     */
+    protected function readResponse(Request $request, callable $factory): mixed
+    {
+        /** @var ResponseInterface $response */
+        $response = $this->sentRequest($request, [200, 404]);
+        if ($response->getStatusCode() === 404) {
+            throw new NotFoundException('The requested resource was not found.', 404);
+        }
+
+        $body = $response->getBody()->getContents();
+        try {
+            $data = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+
+            return $factory($data);
+        } catch (\JsonException|\UnexpectedValueException|AssertionFailedException|InvalidUuidStringException $exception) {
+            throw SerializationErrorException::createFrom($exception);
+        }
     }
 
     private function withDefaultOptions(array $options): array

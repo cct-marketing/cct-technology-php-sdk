@@ -14,4 +14,11 @@ enum Category: string
     case RECRUITMENT = 'recruitment';
     case RECRUITMENT_REACTIVATE = 'recruitment-reactivate';
     case LEAD_REACTIVATE = 'lead-reactivate';
+    case CONVERTED_SOLD = 'converted-sold';
+    case CONVERTED_BRANDING = 'converted-branding';
+    case ADVERTISE_ABROAD = 'advertise-abroad';
+    case ADS_APPROVAL = 'ads_approval';
+    case CAMPAIGN_MANAGEMENT = 'campaign_management';
+    case CLIENT_EDIT_FLOW = 'client_edit_flow';
+    case UNKNOWN = 'unknown';
 }

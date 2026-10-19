@@ -42,6 +42,7 @@ class OptimizedMapper implements ObjectMapper
                 'CCT\SDK\CampaignFlow\Data\PricingItem' => $this->hydrateCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️PricingItem($payload),
                 'CCT\SDK\CampaignFlow\Data\Settings' => $this->hydrateCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️Settings($payload),
                 'CCT\SDK\CampaignFlow\Data\Vat' => $this->hydrateCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️Vat($payload),
+                'CCT\SDK\CampaignFlow\Response\CampaignFlowDefinition' => $this->hydrateCCT⚡️SDK⚡️CampaignFlow⚡️Response⚡️CampaignFlowDefinition($payload),
                 'CCT\SDK\CampaignFlow\Response\CampaignFlowItem' => $this->hydrateCCT⚡️SDK⚡️CampaignFlow⚡️Response⚡️CampaignFlowItem($payload),
                 'CCT\SDK\CampaignFlow\Response\ListResponse' => $this->hydrateCCT⚡️SDK⚡️CampaignFlow⚡️Response⚡️ListResponse($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdContent' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdContent($payload),
@@ -133,6 +134,10 @@ class OptimizedMapper implements ObjectMapper
                 'CCT\SDK\Customer\Data\Name' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️Name($payload),
                 'CCT\SDK\Customer\Response\AgenciesResult' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️AgenciesResult($payload),
                 'CCT\SDK\Customer\Response\Agencies\AgencySummary' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️Agencies⚡️AgencySummary($payload),
+                'CCT\SDK\Customer\Response\AgencyCustomersResult' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️AgencyCustomersResult($payload),
+                'CCT\SDK\Customer\Response\CustomerDetail' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️CustomerDetail($payload),
+                'CCT\SDK\Customer\Response\ExternalReference' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️ExternalReference($payload),
+                'CCT\SDK\Customer\Response\ExternalReferences' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️ExternalReferences($payload),
                 'CCT\SDK\Customer\Response\ListResult' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️ListResult($payload),
                 'CCT\SDK\Customer\Response\List\Agency' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️List⚡️Agency($payload),
                 'CCT\SDK\Customer\Response\List\Customer' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️List⚡️Customer($payload),
@@ -167,6 +172,7 @@ class OptimizedMapper implements ObjectMapper
                 'CCT\SDK\Campaign\Data\Targeting\LocationTargeting\LocationType' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Targeting⚡️LocationTargeting⚡️LocationType($payload),
                 'CCT\SDK\Campaign\Data\Targeting\LocationTargeting\MeasurementUnit' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Targeting⚡️LocationTargeting⚡️MeasurementUnit($payload),
                 'CCT\SDK\Campaign\Data\CampaignState' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️CampaignState($payload),
+                'CCT\SDK\Customer\Data\LengthUnit' => $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️LengthUnit($payload),
                 'CCT\SDK\MediaManagement\ViewModel\MediaType' => $this->hydrateCCT⚡️SDK⚡️MediaManagement⚡️ViewModel⚡️MediaType($payload),
                 'CCT\SDK\MediaManagement\ViewModel\Status' => $this->hydrateCCT⚡️SDK⚡️MediaManagement⚡️ViewModel⚡️Status($payload),
             default => throw UnableToHydrateObject::noHydrationDefined($className, $this->hydrationStack),
@@ -1500,6 +1506,126 @@ class OptimizedMapper implements ObjectMapper
     }
 
         
+    private function hydrateCCT⚡️SDK⚡️CampaignFlow⚡️Response⚡️CampaignFlowDefinition(array $payload): \CCT\SDK\CampaignFlow\Response\CampaignFlowDefinition
+    {
+        $properties = []; 
+        $missingFields = [];
+        try {
+            $value = $payload['id'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'id';
+                goto after_id;
+            }
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'id';
+                    $value = $this->hydrateCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️CampaignFlowId($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['id'] = $value;
+
+            after_id:
+
+            $value = $payload['name'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'name';
+                goto after_name;
+            }
+
+            $properties['name'] = $value;
+
+            after_name:
+
+            $value = $payload['state'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'state';
+                goto after_state;
+            }
+
+            $properties['state'] = $value;
+
+            after_state:
+
+            $value = $payload['category'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'category';
+                goto after_category;
+            }
+
+            $value = \CCT\SDK\CampaignFlow\Data\Category::from($value);
+
+            $properties['category'] = $value;
+
+            after_category:
+
+            $value = $payload['raw_category'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'raw_category';
+                goto after_rawCategory;
+            }
+
+            $properties['rawCategory'] = $value;
+
+            after_rawCategory:
+
+            $value = $payload['version'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'version';
+                goto after_version;
+            }
+
+            $properties['version'] = $value;
+
+            after_version:
+
+            $value = $payload['currency'] ?? null;
+
+            if ($value === null) {
+                $properties['currency'] = null;
+                goto after_currency;
+            }
+
+            $properties['currency'] = $value;
+
+            after_currency:
+
+            $value = $payload['raw'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'raw';
+                goto after_raw;
+            }
+
+            $properties['raw'] = $value;
+
+            after_raw:
+
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\CampaignFlow\Response\CampaignFlowDefinition', $exception, stack: $this->hydrationStack);
+        }
+
+        if (count($missingFields) > 0) {
+            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\CampaignFlow\Response\CampaignFlowDefinition::class, $missingFields, stack: $this->hydrationStack);
+        }
+
+        try {
+            return new \CCT\SDK\CampaignFlow\Response\CampaignFlowDefinition(...$properties);
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\CampaignFlow\Response\CampaignFlowDefinition', $exception, stack: $this->hydrationStack);
+        }
+    }
+
+        
     private function hydrateCCT⚡️SDK⚡️CampaignFlow⚡️Response⚡️CampaignFlowItem(array $payload): \CCT\SDK\CampaignFlow\Response\CampaignFlowItem
     {
         $properties = []; 
@@ -1667,6 +1793,15 @@ class OptimizedMapper implements ObjectMapper
                 $missingFields[] = 'items';
                 goto after_items;
             }
+
+            static $itemsCaster1;
+
+            if ($itemsCaster1 === null) {
+                $itemsCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastCampaignFlowItems(...array (
+));
+            }
+
+            $value = $itemsCaster1->cast($value, $this);
 
             if (is_array($value[array_key_first($value)] ?? false)) {
                 try {
@@ -6912,6 +7047,307 @@ class OptimizedMapper implements ObjectMapper
     }
 
         
+    private function hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️AgencyCustomersResult(array $payload): \CCT\SDK\Customer\Response\AgencyCustomersResult
+    {
+        $properties = []; 
+        $missingFields = [];
+        try {
+            $value = $payload['items'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'items';
+                goto after_items;
+            }
+
+            if (is_array($value[array_key_first($value)] ?? false)) {
+                try {
+                    $this->hydrationStack[] = 'items';
+                    $value = $this->hydrateObjects('CCT\SDK\Customer\Response\List\Customer', $value)->toArray();
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['items'] = $value;
+
+            after_items:
+
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\AgencyCustomersResult', $exception, stack: $this->hydrationStack);
+        }
+
+        if (count($missingFields) > 0) {
+            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Customer\Response\AgencyCustomersResult::class, $missingFields, stack: $this->hydrationStack);
+        }
+
+        try {
+            return new \CCT\SDK\Customer\Response\AgencyCustomersResult(...$properties);
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\AgencyCustomersResult', $exception, stack: $this->hydrationStack);
+        }
+    }
+
+        
+    private function hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️CustomerDetail(array $payload): \CCT\SDK\Customer\Response\CustomerDetail
+    {
+        $properties = []; 
+        $missingFields = [];
+        try {
+            $value = $payload['id'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'id';
+                goto after_id;
+            }
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'id';
+                    $value = $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️CustomerId($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['id'] = $value;
+
+            after_id:
+
+            $value = $payload['name'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'name';
+                goto after_name;
+            }
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'name';
+                    $value = $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️Name($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['name'] = $value;
+
+            after_name:
+
+            $value = $payload['trading_name'] ?? null;
+
+            if ($value === null) {
+                $properties['tradingName'] = null;
+                goto after_tradingName;
+            }
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'tradingName';
+                    $value = $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️Name($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['tradingName'] = $value;
+
+            after_tradingName:
+
+            $value = $payload['agency_id'] ?? null;
+
+            if ($value === null) {
+                $properties['agencyId'] = null;
+                goto after_agencyId;
+            }
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'agencyId';
+                    $value = $this->hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️AgencyId($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['agencyId'] = $value;
+
+            after_agencyId:
+
+            $value = $payload['external_references'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'external_references';
+                goto after_externalReferences;
+            }
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'externalReferences';
+                    $value = $this->hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️ExternalReferences($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['externalReferences'] = $value;
+
+            after_externalReferences:
+
+            $value = $payload['length_unit'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'length_unit';
+                goto after_lengthUnit;
+            }
+
+            $value = \CCT\SDK\Customer\Data\LengthUnit::from($value);
+
+            $properties['lengthUnit'] = $value;
+
+            after_lengthUnit:
+
+            $value = $payload['currency'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'currency';
+                goto after_currency;
+            }
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'currency';
+                    $value = $this->hydrateCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️Currency($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['currency'] = $value;
+
+            after_currency:
+
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\CustomerDetail', $exception, stack: $this->hydrationStack);
+        }
+
+        if (count($missingFields) > 0) {
+            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Customer\Response\CustomerDetail::class, $missingFields, stack: $this->hydrationStack);
+        }
+
+        try {
+            return new \CCT\SDK\Customer\Response\CustomerDetail(...$properties);
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\CustomerDetail', $exception, stack: $this->hydrationStack);
+        }
+    }
+
+        
+    private function hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️ExternalReference(array $payload): \CCT\SDK\Customer\Response\ExternalReference
+    {
+        $properties = []; 
+        $missingFields = [];
+        try {
+            $value = $payload['id'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'id';
+                goto after_id;
+            }
+
+            $properties['id'] = $value;
+
+            after_id:
+
+            $value = $payload['external_id'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'external_id';
+                goto after_externalId;
+            }
+
+            $properties['externalId'] = $value;
+
+            after_externalId:
+
+            $value = $payload['external_app_id'] ?? null;
+
+            if ($value === null) {
+                $properties['externalAppId'] = null;
+                goto after_externalAppId;
+            }
+
+            $properties['externalAppId'] = $value;
+
+            after_externalAppId:
+
+            $value = $payload['external_app_name'] ?? null;
+
+            if ($value === null) {
+                $properties['externalAppName'] = null;
+                goto after_externalAppName;
+            }
+
+            $properties['externalAppName'] = $value;
+
+            after_externalAppName:
+
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\ExternalReference', $exception, stack: $this->hydrationStack);
+        }
+
+        if (count($missingFields) > 0) {
+            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Customer\Response\ExternalReference::class, $missingFields, stack: $this->hydrationStack);
+        }
+
+        try {
+            return new \CCT\SDK\Customer\Response\ExternalReference(...$properties);
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\ExternalReference', $exception, stack: $this->hydrationStack);
+        }
+    }
+
+        
+    private function hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️ExternalReferences(array $payload): \CCT\SDK\Customer\Response\ExternalReferences
+    {
+        $properties = []; 
+        $missingFields = [];
+        try {
+            $value = $payload['items'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'items';
+                goto after_items;
+            }
+
+            if (is_array($value[array_key_first($value)] ?? false)) {
+                try {
+                    $this->hydrationStack[] = 'items';
+                    $value = $this->hydrateObjects('CCT\SDK\Customer\Response\ExternalReference', $value)->toArray();
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['items'] = $value;
+
+            after_items:
+
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\ExternalReferences', $exception, stack: $this->hydrationStack);
+        }
+
+        if (count($missingFields) > 0) {
+            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Customer\Response\ExternalReferences::class, $missingFields, stack: $this->hydrationStack);
+        }
+
+        try {
+            return new \CCT\SDK\Customer\Response\ExternalReferences(...$properties);
+        } catch (\Throwable $exception) {
+            throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\ExternalReferences', $exception, stack: $this->hydrationStack);
+        }
+    }
+
+        
     private function hydrateCCT⚡️SDK⚡️Customer⚡️Response⚡️ListResult(array $payload): \CCT\SDK\Customer\Response\ListResult
     {
         $properties = []; 
@@ -9109,6 +9545,13 @@ class OptimizedMapper implements ObjectMapper
 
 
 
+    private function hydrateCCT⚡️SDK⚡️Customer⚡️Data⚡️LengthUnit(array $payload): \CCT\SDK\Customer\Data\LengthUnit
+    {
+        throw UnableToHydrateObject::classIsNotInstantiable('CCT\SDK\Customer\Data\LengthUnit', $exception, stack: $this->hydrationStack);
+    }
+
+
+
     private function hydrateCCT⚡️SDK⚡️MediaManagement⚡️ViewModel⚡️MediaType(array $payload): \CCT\SDK\MediaManagement\ViewModel\MediaType
     {
         throw UnableToHydrateObject::classIsNotInstantiable('CCT\SDK\MediaManagement\ViewModel\MediaType', $exception, stack: $this->hydrationStack);
@@ -9172,6 +9615,7 @@ class OptimizedMapper implements ObjectMapper
             'CCT\SDK\CampaignFlow\Data\PricingItem' => $this->serializeObjectCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️PricingItem($object),
             'CCT\SDK\CampaignFlow\Data\Settings' => $this->serializeObjectCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️Settings($object),
             'CCT\SDK\CampaignFlow\Data\Vat' => $this->serializeObjectCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️Vat($object),
+            'CCT\SDK\CampaignFlow\Response\CampaignFlowDefinition' => $this->serializeObjectCCT⚡️SDK⚡️CampaignFlow⚡️Response⚡️CampaignFlowDefinition($object),
             'CCT\SDK\CampaignFlow\Response\CampaignFlowItem' => $this->serializeObjectCCT⚡️SDK⚡️CampaignFlow⚡️Response⚡️CampaignFlowItem($object),
             'CCT\SDK\CampaignFlow\Response\ListResponse' => $this->serializeObjectCCT⚡️SDK⚡️CampaignFlow⚡️Response⚡️ListResponse($object),
             'CCT\SDK\Campaign\Data\AdContent\AdContent' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdContent($object),
@@ -9263,6 +9707,10 @@ class OptimizedMapper implements ObjectMapper
             'CCT\SDK\Customer\Data\Name' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Data⚡️Name($object),
             'CCT\SDK\Customer\Response\AgenciesResult' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️AgenciesResult($object),
             'CCT\SDK\Customer\Response\Agencies\AgencySummary' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️Agencies⚡️AgencySummary($object),
+            'CCT\SDK\Customer\Response\AgencyCustomersResult' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️AgencyCustomersResult($object),
+            'CCT\SDK\Customer\Response\CustomerDetail' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️CustomerDetail($object),
+            'CCT\SDK\Customer\Response\ExternalReference' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️ExternalReference($object),
+            'CCT\SDK\Customer\Response\ExternalReferences' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️ExternalReferences($object),
             'CCT\SDK\Customer\Response\ListResult' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️ListResult($object),
             'CCT\SDK\Customer\Response\List\Agency' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️List⚡️Agency($object),
             'CCT\SDK\Customer\Response\List\Customer' => $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️List⚡️Customer($object),
@@ -10042,6 +10490,72 @@ class OptimizedMapper implements ObjectMapper
         
         $value = $object->value;
         after_value:        $result['value'] = $value;
+
+
+        return $result;
+    }
+
+
+    private function serializeObjectCCT⚡️SDK⚡️CampaignFlow⚡️Response⚡️CampaignFlowDefinition(mixed $object): mixed
+    {
+        \assert($object instanceof \CCT\SDK\CampaignFlow\Response\CampaignFlowDefinition);
+        $result = [];
+
+        $id = $object->id();
+        $id = $this->serializeObjectCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️CampaignFlowId($id);
+        after_id:        $result['id'] = $id;
+
+        
+        $name = $object->name();
+        after_name:        $result['name'] = $name;
+
+        
+        $state = $object->state();
+        after_state:        $result['state'] = $state;
+
+        
+        $category = $object->category();
+        $category = $category->value;        after_category:        $result['category'] = $category;
+
+        
+        $rawCategory = $object->rawCategory();
+        after_rawCategory:        $result['raw_category'] = $rawCategory;
+
+        
+        $version = $object->version();
+        after_version:        $result['version'] = $version;
+
+        
+        $currency = $object->currency();
+
+        if ($currency === null) {
+            goto after_currency;
+        }
+        after_currency:        $result['currency'] = $currency;
+
+        
+        $raw = $object->raw();
+        static $rawSerializer0;
+
+        if ($rawSerializer0 === null) {
+            $rawSerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
+));
+        }
+        
+        $raw = $rawSerializer0->serialize($raw, $this);
+        after_raw:        $result['raw'] = $raw;
+
+        
+        $toArray = $object->toArray();
+        static $toArraySerializer0;
+
+        if ($toArraySerializer0 === null) {
+            $toArraySerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
+));
+        }
+        
+        $toArray = $toArraySerializer0->serialize($toArray, $this);
+        after_toArray:        $result['to_array'] = $toArray;
 
 
         return $result;
@@ -12714,6 +13228,132 @@ class OptimizedMapper implements ObjectMapper
         
         $tradingName = $tradingNameSerializer0->serialize($tradingName, $this);
         after_tradingName:        $result['trading_name'] = $tradingName;
+
+
+        return $result;
+    }
+
+
+    private function serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️AgencyCustomersResult(mixed $object): mixed
+    {
+        \assert($object instanceof \CCT\SDK\Customer\Response\AgencyCustomersResult);
+        $result = [];
+
+        $items = $object->items();
+        static $itemsSerializer0;
+
+        if ($itemsSerializer0 === null) {
+            $itemsSerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
+));
+        }
+        
+        $items = $itemsSerializer0->serialize($items, $this);
+        after_items:        $result['items'] = $items;
+
+
+        return $result;
+    }
+
+
+    private function serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️CustomerDetail(mixed $object): mixed
+    {
+        \assert($object instanceof \CCT\SDK\Customer\Response\CustomerDetail);
+        $result = [];
+
+        $id = $object->id();
+        $id = $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Data⚡️CustomerId($id);
+        after_id:        $result['id'] = $id;
+
+        
+        $name = $object->name();
+        $name = $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Data⚡️Name($name);
+        after_name:        $result['name'] = $name;
+
+        
+        $tradingName = $object->tradingName();
+
+        if ($tradingName === null) {
+            goto after_tradingName;
+        }
+        $tradingName = $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Data⚡️Name($tradingName);
+        after_tradingName:        $result['trading_name'] = $tradingName;
+
+        
+        $agencyId = $object->agencyId();
+
+        if ($agencyId === null) {
+            goto after_agencyId;
+        }
+        $agencyId = $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Data⚡️AgencyId($agencyId);
+        after_agencyId:        $result['agency_id'] = $agencyId;
+
+        
+        $externalReferences = $object->externalReferences();
+        $externalReferences = $this->serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️ExternalReferences($externalReferences);
+        after_externalReferences:        $result['external_references'] = $externalReferences;
+
+        
+        $lengthUnit = $object->lengthUnit();
+        $lengthUnit = $lengthUnit->value;        after_lengthUnit:        $result['length_unit'] = $lengthUnit;
+
+        
+        $currency = $object->currency();
+        $currency = $this->serializeObjectCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️Currency($currency);
+        after_currency:        $result['currency'] = $currency;
+
+
+        return $result;
+    }
+
+
+    private function serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️ExternalReference(mixed $object): mixed
+    {
+        \assert($object instanceof \CCT\SDK\Customer\Response\ExternalReference);
+        $result = [];
+
+        $id = $object->id();
+        after_id:        $result['id'] = $id;
+
+        
+        $externalId = $object->externalId();
+        after_externalId:        $result['external_id'] = $externalId;
+
+        
+        $externalAppId = $object->externalAppId();
+
+        if ($externalAppId === null) {
+            goto after_externalAppId;
+        }
+        after_externalAppId:        $result['external_app_id'] = $externalAppId;
+
+        
+        $externalAppName = $object->externalAppName();
+
+        if ($externalAppName === null) {
+            goto after_externalAppName;
+        }
+        after_externalAppName:        $result['external_app_name'] = $externalAppName;
+
+
+        return $result;
+    }
+
+
+    private function serializeObjectCCT⚡️SDK⚡️Customer⚡️Response⚡️ExternalReferences(mixed $object): mixed
+    {
+        \assert($object instanceof \CCT\SDK\Customer\Response\ExternalReferences);
+        $result = [];
+
+        $items = $object->items();
+        static $itemsSerializer0;
+
+        if ($itemsSerializer0 === null) {
+            $itemsSerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
+));
+        }
+        
+        $items = $itemsSerializer0->serialize($items, $this);
+        after_items:        $result['items'] = $items;
 
 
         return $result;
