@@ -19,7 +19,8 @@ final class CustomerDetail
         private readonly ?AgencyId $agencyId,
         private readonly ExternalReferences $externalReferences,
         private readonly LengthUnit $lengthUnit,
-        private readonly Currency $currency
+        private readonly Currency $currency,
+        private readonly bool $active
     ) {
     }
 
@@ -56,5 +57,11 @@ final class CustomerDetail
     public function currency(): Currency
     {
         return $this->currency;
+    }
+
+    /** Whether the customer is active. Monolith still answers the detail of an inactive customer. */
+    public function isActive(): bool
+    {
+        return $this->active;
     }
 }

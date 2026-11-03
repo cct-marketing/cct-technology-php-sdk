@@ -89,6 +89,9 @@ final class CustomerResponseFactory
         ) {
             throw new \UnexpectedValueException('Customer currency must be exactly three uppercase ASCII letters.');
         }
+        if (!property_exists($data, 'active') || !is_bool($data->active)) {
+            throw new \UnexpectedValueException('Customer active must be a boolean.');
+        }
         if (
             !property_exists($data, 'external_references')
             || !is_array($data->external_references)
@@ -139,7 +142,8 @@ final class CustomerResponseFactory
             $agencyId,
             new ExternalReferences($references),
             $lengthUnit,
-            Currency::fromString($data->currency)
+            Currency::fromString($data->currency),
+            $data->active
         );
     }
 }

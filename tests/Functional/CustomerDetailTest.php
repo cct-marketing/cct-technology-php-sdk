@@ -49,6 +49,7 @@ final class CustomerDetailTest extends TestCase
         $this->assertSame(self::AGENCY_ID, $result->agencyId()->toString());
         $this->assertSame($expectedUnit, $result->lengthUnit());
         $this->assertSame('SEK', $result->currency()->toString());
+        $this->assertTrue($result->isActive());
         $this->assertCount(1, $history);
         $request = $history[0]['request'];
         $this->assertSame('GET', $request->getMethod());
@@ -138,6 +139,14 @@ final class CustomerDetailTest extends TestCase
         yield 'many references' => [257];
     }
 
+    public function testAnInactiveCustomerIsReadWithItsFlag(): void
+    {
+        $detail = self::detail();
+        $detail['active'] = false;
+
+        $this->assertFalse($this->read(self::json($detail))->isActive());
+    }
+
     /** @dataProvider currencyProvider */
     public function testDetailCurrencyIsSyntaxOnlyAndPreserved(string $currency): void
     {
@@ -195,7 +204,7 @@ final class CustomerDetailTest extends TestCase
             yield 'missing ' . $field => [$detail];
         }
         $old = $valid;
-        unset($old['external_references'], $old['length_unit'], $old['currency']);
+        unset($old['external_references'], $old['length_unit'], $old['currency'], $old['active']);
         yield 'old successful detail without additions' => [$old];
         $invalidValues = [
             'uuid' => [null, '', 'not-a-uuid', 12, false, [], new \stdClass()],
@@ -204,6 +213,7 @@ final class CustomerDetailTest extends TestCase
             'agency_uuid' => ['', 'not-a-uuid', 12, false, [], new \stdClass()],
             'length_unit' => [null, '', 'miles', 'KM', 'Mi', ' km', 'mi ', 1, false, [], new \stdClass()],
             'currency' => [null, '', 'SE', 'SEKK', 'sek', 'SeK', 'SE1', ' SEK', 'SEK ', "SEK\n", "SEK\r\n", 'ÅBC', 'ＳＥＫ', 123, false, [], new \stdClass()],
+            'active' => [null, 1, 0, '1', 'true', '', [], new \stdClass()],
             'external_references' => [null, 1, false, '[]', new \stdClass(), (object) ['0' => self::reference()], [null], [1], [false], [[]], [[1, 2]], [new \stdClass()]],
         ];
         foreach ($invalidValues as $field => $values) {
@@ -387,6 +397,7 @@ final class CustomerDetailTest extends TestCase
             ]],
             'length_unit' => 'km',
             'currency' => 'SEK',
+            'active' => true,
         ];
     }
 

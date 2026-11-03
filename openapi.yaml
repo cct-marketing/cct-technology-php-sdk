@@ -199,13 +199,13 @@ paths:
       summary: Read customer detail with references, length unit and currency
       description: |
         Bodyless GET. CustomerClient::get(CustomerId $customerId): CustomerDetail reads the existing
-        view endpoint, adding only top-level external_references, length_unit and currency to that view.
+        view endpoint, adding only top-level external_references, length_unit, currency and active to that view.
         Existing view keys remain unchanged; campaign customer fragments and by-external-id payloads
         do not gain these fields. The schema is the SDK-required subset, not the entire provider object.
         Required-but-nullable fields must exist. Missing/malformed data fails the whole detail, including
         old-provider successful responses missing additions; no partial or empty success is fabricated.
         SDK detail getters are id(): CustomerId, name(): Name, tradingName(): ?Name, agencyId(): ?AgencyId,
-        externalReferences(): ExternalReferences, lengthUnit(): LengthUnit, currency(): CampaignFlow\Data\Currency.
+        externalReferences(): ExternalReferences, lengthUnit(): LengthUnit, currency(): CampaignFlow\Data\Currency, isActive(): bool.
         Actual 404 becomes NotFoundException before body inspection, other non-200 InvalidStatusCodeException,
         transport ApiRequestException; malformed/invalid required 200 data SerializationErrorException preserving cause.
         Each GET is independent; a customer disappearing after listing can produce 404, not a cached snapshot.
@@ -243,6 +243,7 @@ paths:
                     external_app_name: null
                 length_unit: km
                 currency: TYR
+                active: true
         '400':
           description: Existing caught-exception response, not a new missing-id validation guarantee
           content:
@@ -756,7 +757,7 @@ components:
         SDK-required projection of the existing view, not the full HTTP object. All prior view fields
         remain unchanged. Required-nullable keys are present even when null. No new fields are added
         to campaign customer fragments or by-external-id responses. No partial detail on malformed data.
-      required: [uuid, name, trading_name, agency_uuid, external_references, length_unit, currency]
+      required: [uuid, name, trading_name, agency_uuid, external_references, length_unit, currency, active]
       properties:
         uuid:
           type: string
@@ -791,6 +792,9 @@ components:
             Stored own symbol or agency fallback. Exactly three uppercase ASCII letters at this
             detail-only boundary, no normalization (TYR stays TYR), ISO-membership lookup, scale,
             exponent, catalog or FX guarantee. Shared CampaignFlow\Data\Currency remains unchanged.
+        active:
+          type: boolean
+          description: The customer's active flag. An inactive customer still answers 200 with false.
 
     CustomerExternalReference:
       type: object
