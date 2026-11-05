@@ -31,6 +31,32 @@ final class CampaignFlowClient extends AbstractServiceClient
         return $this->readResponse($request, [CampaignFlowDefinitionFactory::class, 'fromResponse']);
     }
 
+    /**
+     * The flows Campaign Wizard offers to the given contexts, each at its latest published version. The fallback
+     * contexts are used by Campaign Wizard only when the contexts match nothing.
+     *
+     * @param list<string> $contexts
+     * @param list<string> $fallbackContexts
+     *
+     * @return list<CampaignFlowDefinition>
+     */
+    public function available(array $contexts, array $fallbackContexts = []): array
+    {
+        $query = array_merge(
+            array_map(static fn (string $context): string => 'contexts%5B%5D=' . rawurlencode($context), $contexts),
+            array_map(static fn (string $context): string => 'fallback_contexts%5B%5D=' . rawurlencode($context), $fallbackContexts),
+        );
+        $request = new Request('GET', '/campaign-flows/available' . ($query === [] ? '' : '?' . implode('&', $query)));
+
+        return $this->readResponse($request, static function (mixed $data): array {
+            if (!$data instanceof \stdClass || !property_exists($data, 'campaign_flows') || !is_array($data->campaign_flows)) {
+                throw new \UnexpectedValueException('Available campaign flows must be an object with a campaign_flows list.');
+            }
+
+            return array_map([CampaignFlowDefinitionFactory::class, 'fromResponse'], array_values($data->campaign_flows));
+        });
+    }
+
     public function host(): AbstractUrlOption
     {
         return $this->options->campaignWizardHost;
