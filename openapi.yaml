@@ -235,6 +235,7 @@ paths:
                 name: Example Customer
                 trading_name: null
                 agency_uuid: '22222222-2222-4222-8222-222222222222'
+                agency_identifier: '2491'
                 external_references:
                   - id: 10
                     customer_id: 20
@@ -757,7 +758,7 @@ components:
         SDK-required projection of the existing view, not the full HTTP object. All prior view fields
         remain unchanged. Required-nullable keys are present even when null. No new fields are added
         to campaign customer fragments or by-external-id responses. No partial detail on malformed data.
-      required: [uuid, name, trading_name, agency_uuid, external_references, length_unit, currency, active]
+      required: [uuid, name, trading_name, agency_uuid, agency_identifier, external_references, length_unit, currency, active]
       properties:
         uuid:
           type: string
@@ -773,6 +774,10 @@ components:
           format: uuid
           nullable: true
           description: Required key; null is valid, including an agency's own detail
+        agency_identifier:
+          type: string
+          example: '2491'
+          description: The agency's own identifier as a string, the value Campaign Wizard contexts name the agency by (`agency:2491`); an empty string means none (agencyIdentifier() is null)
         external_references:
           type: array
           description: All references; [] when absent in the database, never null/missing; preserve duplicates/order, no preference

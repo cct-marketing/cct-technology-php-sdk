@@ -139,6 +139,16 @@ final class CustomerDetailTest extends TestCase
         yield 'many references' => [257];
     }
 
+    public function testTheAgencyIdentifierIsReadAsTextAndAnEmptyOneIsNull(): void
+    {
+        $this->assertSame('2491', $this->read(self::json(self::detail()))->agencyIdentifier());
+
+        $detail = self::detail();
+        $detail['agency_identifier'] = '';
+
+        $this->assertNull($this->read(self::json($detail))->agencyIdentifier());
+    }
+
     public function testAnInactiveCustomerIsReadWithItsFlag(): void
     {
         $detail = self::detail();
@@ -211,6 +221,7 @@ final class CustomerDetailTest extends TestCase
             'name' => [null, 12, false, [], new \stdClass()],
             'trading_name' => [12, false, [], new \stdClass()],
             'agency_uuid' => ['', 'not-a-uuid', 12, false, [], new \stdClass()],
+            'agency_identifier' => [null, 2491, false, [], new \stdClass()],
             'length_unit' => [null, '', 'miles', 'KM', 'Mi', ' km', 'mi ', 1, false, [], new \stdClass()],
             'currency' => [null, '', 'SE', 'SEKK', 'sek', 'SeK', 'SE1', ' SEK', 'SEK ', "SEK\n", "SEK\r\n", 'ÅBC', 'ＳＥＫ', 123, false, [], new \stdClass()],
             'active' => [null, 1, 0, '1', 'true', '', [], new \stdClass()],
@@ -392,6 +403,7 @@ final class CustomerDetailTest extends TestCase
             'name' => 'Example Customer',
             'trading_name' => 'Example Trading',
             'agency_uuid' => self::AGENCY_ID,
+            'agency_identifier' => '2491',
             'external_references' => [self::reference(), [
                 'id' => 0, 'customer_id' => 20, 'external_id' => 'office-2', 'external_app_id' => null, 'external_app_name' => null,
             ]],

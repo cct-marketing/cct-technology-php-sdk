@@ -577,7 +577,7 @@ final class NewReadResponsePolicyTest extends TestCase
     {
         return match ($method) {
             'agency' => '[]',
-            'customer' => '{"uuid":"' . self::CUSTOMER_ID . '","name":"Example Customer","trading_name":null,"agency_uuid":null,"external_references":[],"length_unit":"km","currency":"SEK","active":true}',
+            'customer' => '{"uuid":"' . self::CUSTOMER_ID . '","name":"Example Customer","trading_name":null,"agency_uuid":null,"agency_identifier":"","external_references":[],"length_unit":"km","currency":"SEK","active":true}',
             'flow' => '{"uuid":"' . self::FLOW_ID . '","name":"Example Flow","state":"draft","category":"sold","version":0,"settings":{"currency":null}}',
         };
     }

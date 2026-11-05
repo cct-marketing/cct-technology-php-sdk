@@ -20,7 +20,8 @@ final class CustomerDetail
         private readonly ExternalReferences $externalReferences,
         private readonly LengthUnit $lengthUnit,
         private readonly Currency $currency,
-        private readonly bool $active
+        private readonly bool $active,
+        private readonly ?string $agencyIdentifier = null
     ) {
     }
 
@@ -57,6 +58,15 @@ final class CustomerDetail
     public function currency(): Currency
     {
         return $this->currency;
+    }
+
+    /**
+     * The agency's own identifier, as Campaign Wizard names the agency in its contexts (`agency:<identifier>`);
+     * null when Monolith answers an empty one.
+     */
+    public function agencyIdentifier(): ?string
+    {
+        return $this->agencyIdentifier;
     }
 
     /** Whether the customer is active. Monolith still answers the detail of an inactive customer. */
