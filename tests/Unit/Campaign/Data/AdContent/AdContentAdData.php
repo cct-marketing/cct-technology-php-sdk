@@ -24,6 +24,8 @@ final class AdContentAdData
                 'linked_in_ad_variants' => [LinkedInAdData::dataWithOverride()],
                 'google_responsive_ad_variants' => [GoogleResponsiveAdVariantData::dataWithOverride()],
                 'twitter_ad_variants' => null,
+                'facebook_ad_variants' => null,
+                'facebook_story_ad_variants' => null,
             ],
             $data
         );

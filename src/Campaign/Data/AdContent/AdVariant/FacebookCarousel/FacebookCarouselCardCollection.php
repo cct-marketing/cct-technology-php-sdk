@@ -9,11 +9,21 @@ use CCT\SDK\Infrastructure\ValueObject\AbstractCollection;
 
 final class FacebookCarouselCardCollection extends AbstractCollection
 {
+    /**
+     * @param FacebookCarouselCard[] $items
+     */
+    public function __construct(array $items)
+    {
+        parent::__construct($items);
+    }
+
     public function withImages(ImageCollection $images): self
     {
-        $items = array_map(static function (int $index, FacebookCarouselCard $facebookCarouselCard) use ($images) {
-            return $facebookCarouselCard->withImage($images->getAt($index));
-        }, array_keys($this->items), $this->items);
+        $items = array_map(
+            static fn (int $index, FacebookCarouselCard $facebookCarouselCard): FacebookCarouselCard => $facebookCarouselCard->withImage($images->getAt($index)),
+            array_keys($this->items),
+            $this->items
+        );
 
         return self::fromItems(...$items);
     }
