@@ -7312,6 +7312,16 @@ class OptimizedMapper implements ObjectMapper
 
             after_metadata:
 
+            $value = $payload['data_import_id'] ?? null;
+
+            if ($value === null) {
+                goto after_dataImportId;
+            }
+
+            $properties['dataImportId'] = $value;
+
+            after_dataImportId:
+
         } catch (\Throwable $exception) {
             throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Payload\StartCampaign', $exception, stack: $this->hydrationStack);
         }
@@ -13973,6 +13983,14 @@ class OptimizedMapper implements ObjectMapper
         }
         $metadata = $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Metadata⚡️Metadata($metadata);
         after_metadata:        $result['metadata'] = $metadata;
+
+        
+        $dataImportId = $object->dataImportId;
+
+        if ($dataImportId === null) {
+            goto after_dataImportId;
+        }
+        after_dataImportId:        $result['data_import_id'] = $dataImportId;
 
 
         return $result;
