@@ -15,8 +15,7 @@ final class Options extends AbstractMulti
         public readonly ?FacebookSlideshow $facebookSlideshow,
         public readonly ?LocalBoost $localBoost,
         public readonly ?PostFirstVariantToFacebook $postFirstVariantToFacebook,
-        public readonly ?AfterSoldAction $afterSoldAction,
-        public readonly ?CampaignStickers $campaignStickers = null
+        public readonly ?AfterSoldAction $afterSoldAction
     ) {
     }
 }

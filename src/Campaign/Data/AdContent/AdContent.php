@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace CCT\SDK\Campaign\Data\AdContent;
 
-use CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariants;
 use CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAiMultiAdVariants;
 use CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookCarousel\FacebookCarouselVariants;
-use CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariants;
 use CCT\SDK\Campaign\Data\AdContent\AdVariant\Google\GoogleResponsiveAdVariants;
 use CCT\SDK\Campaign\Data\AdContent\AdVariant\LinkedIn\LinkedInAdVariants;
 use CCT\SDK\Campaign\Data\AdContent\AdVariant\Twitter\TwitterAdVariants;
@@ -33,10 +31,7 @@ final class AdContent extends AbstractMulti
         #[CastToCollectionObject(TwitterAdVariants::class)]
         public readonly ?TwitterAdVariants $twitterAdVariants = null,
         #[CastToCollectionObject(GoogleResponsiveAdVariants::class)]
-        public readonly ?GoogleResponsiveAdVariants $googleResponsiveAdVariants = null,
-        #[CastToCollectionObject(FacebookAdVariants::class)]
-        public readonly ?FacebookAdVariants $facebookAdVariants = null,
-        public readonly ?FacebookStoryAdVariants $facebookStoryAdVariants = null
+        public readonly ?GoogleResponsiveAdVariants $googleResponsiveAdVariants = null
     ) {
     }
 }

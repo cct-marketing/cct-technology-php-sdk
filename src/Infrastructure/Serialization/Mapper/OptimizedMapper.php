@@ -51,19 +51,12 @@ class OptimizedMapper implements ObjectMapper
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookCarousel\FacebookCarouselCardCollection' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookCarousel⚡️FacebookCarouselCardCollection($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookCarousel\FacebookCarouselVariant' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookCarousel⚡️FacebookCarouselVariant($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookCarousel\FacebookCarouselVariants' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookCarousel⚡️FacebookCarouselVariants($payload),
-                'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariant' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariant($payload),
-                'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariantCollection' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariantCollection($payload),
-                'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariants' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariants($payload),
-                'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCard' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryCard($payload),
-                'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCardCollection' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryCardCollection($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\Description' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️Description($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\DescriptionCollection' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️DescriptionCollection($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\Heading' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️Heading($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\HeadingCollection' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️HeadingCollection($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\Text' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️Text($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\TextCollection' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️TextCollection($payload),
-                'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariant' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAdVariant($payload),
-                'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariants' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAdVariants($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAiMultiAdVariant' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAiMultiAdVariant($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAiMultiAdVariants' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAiMultiAdVariants($payload),
                 'CCT\SDK\Campaign\Data\AdContent\AdVariant\Google\GoogleAdVariant' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Google⚡️GoogleAdVariant($payload),
@@ -108,11 +101,8 @@ class OptimizedMapper implements ObjectMapper
                 'CCT\SDK\Campaign\Data\Metadata\Generic\GenericItem' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Metadata⚡️Generic⚡️GenericItem($payload),
                 'CCT\SDK\Campaign\Data\Metadata\Generic\GenericItems' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Metadata⚡️Generic⚡️GenericItems($payload),
                 'CCT\SDK\Campaign\Data\Metadata\Metadata' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Metadata⚡️Metadata($payload),
-                'CCT\SDK\Campaign\Data\Options\AdCreativeSticker' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AdCreativeSticker($payload),
                 'CCT\SDK\Campaign\Data\Options\AdvancedSlideshow' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AdvancedSlideshow($payload),
                 'CCT\SDK\Campaign\Data\Options\AfterSoldAction' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AfterSoldAction($payload),
-                'CCT\SDK\Campaign\Data\Options\AgentSticker' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AgentSticker($payload),
-                'CCT\SDK\Campaign\Data\Options\CampaignStickers' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️CampaignStickers($payload),
                 'CCT\SDK\Campaign\Data\Options\FacebookSlideshow' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️FacebookSlideshow($payload),
                 'CCT\SDK\Campaign\Data\Options\LocalBoost' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️LocalBoost($payload),
                 'CCT\SDK\Campaign\Data\Options\NewPrice' => $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️NewPrice($payload),
@@ -2049,54 +2039,6 @@ class OptimizedMapper implements ObjectMapper
 
             after_googleResponsiveAdVariants:
 
-            $value = $payload['facebook_ad_variants'] ?? null;
-
-            if ($value === null) {
-                goto after_facebookAdVariants;
-            }
-
-            static $facebookAdVariantsCaster1;
-
-            if ($facebookAdVariantsCaster1 === null) {
-                $facebookAdVariantsCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
-  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\AdVariant\\Facebook\\FacebookAdVariants',
-));
-            }
-
-            $value = $facebookAdVariantsCaster1->cast($value, $this);
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'facebookAdVariants';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAdVariants($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['facebookAdVariants'] = $value;
-
-            after_facebookAdVariants:
-
-            $value = $payload['facebook_story_ad_variants'] ?? null;
-
-            if ($value === null) {
-                goto after_facebookStoryAdVariants;
-            }
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'facebookStoryAdVariants';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariants($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['facebookStoryAdVariants'] = $value;
-
-            after_facebookStoryAdVariants:
-
         } catch (\Throwable $exception) {
             throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdContent', $exception, stack: $this->hydrationStack);
         }
@@ -2370,263 +2312,6 @@ class OptimizedMapper implements ObjectMapper
     }
 
         
-    private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariant(array $payload): \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariant
-    {
-        $properties = []; 
-        $missingFields = [];
-        try {
-            $value = $payload['cards'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'cards';
-                goto after_cards;
-            }
-
-            static $cardsCaster1;
-
-            if ($cardsCaster1 === null) {
-                $cardsCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
-  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\AdVariant\\FacebookStory\\FacebookStoryCardCollection',
-));
-            }
-
-            $value = $cardsCaster1->cast($value, $this);
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'cards';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryCardCollection($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['cards'] = $value;
-
-            after_cards:
-
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariant', $exception, stack: $this->hydrationStack);
-        }
-
-        if (count($missingFields) > 0) {
-            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariant::class, $missingFields, stack: $this->hydrationStack);
-        }
-
-        try {
-            return new \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariant(...$properties);
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariant', $exception, stack: $this->hydrationStack);
-        }
-    }
-
-        
-    private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariantCollection(array $payload): \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariantCollection
-    {
-        $properties = []; 
-        $missingFields = [];
-        try {
-            $value = $payload['items'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'items';
-                goto after_items;
-            }
-
-            if (is_array($value[array_key_first($value)] ?? false)) {
-                try {
-                    $this->hydrationStack[] = 'items';
-                    $value = $this->hydrateObjects('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariant', $value)->toArray();
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['items'] = $value;
-
-            after_items:
-
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariantCollection', $exception, stack: $this->hydrationStack);
-        }
-
-        if (count($missingFields) > 0) {
-            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariantCollection::class, $missingFields, stack: $this->hydrationStack);
-        }
-
-        try {
-            return new \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariantCollection(...$properties);
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariantCollection', $exception, stack: $this->hydrationStack);
-        }
-    }
-
-        
-    private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariants(array $payload): \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariants
-    {
-        $properties = []; 
-        $missingFields = [];
-        try {
-            $value = $payload['variants'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'variants';
-                goto after_variants;
-            }
-
-            static $variantsCaster1;
-
-            if ($variantsCaster1 === null) {
-                $variantsCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
-  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\AdVariant\\FacebookStory\\FacebookStoryAdVariantCollection',
-));
-            }
-
-            $value = $variantsCaster1->cast($value, $this);
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'variants';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariantCollection($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['variants'] = $value;
-
-            after_variants:
-
-            $value = $payload['enabled'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'enabled';
-                goto after_enabled;
-            }
-
-            $properties['enabled'] = $value;
-
-            after_enabled:
-
-            $value = $payload['show_form'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'show_form';
-                goto after_showForm;
-            }
-
-            $properties['showForm'] = $value;
-
-            after_showForm:
-
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariants', $exception, stack: $this->hydrationStack);
-        }
-
-        if (count($missingFields) > 0) {
-            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariants::class, $missingFields, stack: $this->hydrationStack);
-        }
-
-        try {
-            return new \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariants(...$properties);
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariants', $exception, stack: $this->hydrationStack);
-        }
-    }
-
-        
-    private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryCard(array $payload): \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCard
-    {
-        $properties = []; 
-        $missingFields = [];
-        try {
-            $value = $payload['ad_creative_id'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'ad_creative_id';
-                goto after_adCreativeId;
-            }
-
-            $properties['adCreativeId'] = $value;
-
-            after_adCreativeId:
-
-            $value = $payload['image'] ?? null;
-
-            if ($value === null) {
-                goto after_image;
-            }
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'image';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️Image⚡️Image($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['image'] = $value;
-
-            after_image:
-
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCard', $exception, stack: $this->hydrationStack);
-        }
-
-        if (count($missingFields) > 0) {
-            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCard::class, $missingFields, stack: $this->hydrationStack);
-        }
-
-        try {
-            return new \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCard(...$properties);
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCard', $exception, stack: $this->hydrationStack);
-        }
-    }
-
-        
-    private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryCardCollection(array $payload): \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCardCollection
-    {
-        $properties = []; 
-        $missingFields = [];
-        try {
-            $value = $payload['items'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'items';
-                goto after_items;
-            }
-
-            if (is_array($value[array_key_first($value)] ?? false)) {
-                try {
-                    $this->hydrationStack[] = 'items';
-                    $value = $this->hydrateObjects('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCard', $value)->toArray();
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['items'] = $value;
-
-            after_items:
-
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCardCollection', $exception, stack: $this->hydrationStack);
-        }
-
-        if (count($missingFields) > 0) {
-            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCardCollection::class, $missingFields, stack: $this->hydrationStack);
-        }
-
-        try {
-            return new \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCardCollection(...$properties);
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCardCollection', $exception, stack: $this->hydrationStack);
-        }
-    }
-
-        
     private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️Description(array $payload): \CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\Description
     {
         $properties = []; 
@@ -2845,161 +2530,6 @@ class OptimizedMapper implements ObjectMapper
             return new \CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\TextCollection(...$properties);
         } catch (\Throwable $exception) {
             throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\TextCollection', $exception, stack: $this->hydrationStack);
-        }
-    }
-
-        
-    private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAdVariant(array $payload): \CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariant
-    {
-        $properties = []; 
-        $missingFields = [];
-        try {
-            $value = $payload['heading'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'heading';
-                goto after_heading;
-            }
-
-            $properties['heading'] = $value;
-
-            after_heading:
-
-            $value = $payload['text'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'text';
-                goto after_text;
-            }
-
-            $properties['text'] = $value;
-
-            after_text:
-
-            $value = $payload['description'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'description';
-                goto after_description;
-            }
-
-            $properties['description'] = $value;
-
-            after_description:
-
-            $value = $payload['images'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'images';
-                goto after_images;
-            }
-
-            static $imagesCaster1;
-
-            if ($imagesCaster1 === null) {
-                $imagesCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
-  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\Image\\ImageCollection',
-));
-            }
-
-            $value = $imagesCaster1->cast($value, $this);
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'images';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️Image⚡️ImageCollection($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['images'] = $value;
-
-            after_images:
-
-            $value = $payload['videos'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'videos';
-                goto after_videos;
-            }
-
-            static $videosCaster1;
-
-            if ($videosCaster1 === null) {
-                $videosCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
-  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\Video\\VideoCollection',
-));
-            }
-
-            $value = $videosCaster1->cast($value, $this);
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'videos';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️Video⚡️VideoCollection($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['videos'] = $value;
-
-            after_videos:
-
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariant', $exception, stack: $this->hydrationStack);
-        }
-
-        if (count($missingFields) > 0) {
-            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariant::class, $missingFields, stack: $this->hydrationStack);
-        }
-
-        try {
-            return new \CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariant(...$properties);
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariant', $exception, stack: $this->hydrationStack);
-        }
-    }
-
-        
-    private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAdVariants(array $payload): \CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariants
-    {
-        $properties = []; 
-        $missingFields = [];
-        try {
-            $value = $payload['items'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'items';
-                goto after_items;
-            }
-
-            if (is_array($value[array_key_first($value)] ?? false)) {
-                try {
-                    $this->hydrationStack[] = 'items';
-                    $value = $this->hydrateObjects('CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariant', $value)->toArray();
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['items'] = $value;
-
-            after_items:
-
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariants', $exception, stack: $this->hydrationStack);
-        }
-
-        if (count($missingFields) > 0) {
-            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariants::class, $missingFields, stack: $this->hydrationStack);
-        }
-
-        try {
-            return new \CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariants(...$properties);
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariants', $exception, stack: $this->hydrationStack);
         }
     }
 
@@ -5447,57 +4977,6 @@ class OptimizedMapper implements ObjectMapper
     }
 
         
-    private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AdCreativeSticker(array $payload): \CCT\SDK\Campaign\Data\Options\AdCreativeSticker
-    {
-        $properties = []; 
-        $missingFields = [];
-        try {
-            $value = $payload['enabled'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'enabled';
-                goto after_enabled;
-            }
-
-            static $enabledCaster1;
-
-            if ($enabledCaster1 === null) {
-                $enabledCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
-  0 => 'CCT\\SDK\\Infrastructure\\ValueObject\\Enabled',
-));
-            }
-
-            $value = $enabledCaster1->cast($value, $this);
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'enabled';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Infrastructure⚡️ValueObject⚡️Enabled($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['enabled'] = $value;
-
-            after_enabled:
-
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\Options\AdCreativeSticker', $exception, stack: $this->hydrationStack);
-        }
-
-        if (count($missingFields) > 0) {
-            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Campaign\Data\Options\AdCreativeSticker::class, $missingFields, stack: $this->hydrationStack);
-        }
-
-        try {
-            return new \CCT\SDK\Campaign\Data\Options\AdCreativeSticker(...$properties);
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\Options\AdCreativeSticker', $exception, stack: $this->hydrationStack);
-        }
-    }
-
-        
     private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AdvancedSlideshow(array $payload): \CCT\SDK\Campaign\Data\Options\AdvancedSlideshow
     {
         $properties = []; 
@@ -5579,118 +5058,6 @@ class OptimizedMapper implements ObjectMapper
             return new \CCT\SDK\Campaign\Data\Options\AfterSoldAction(...$properties);
         } catch (\Throwable $exception) {
             throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\Options\AfterSoldAction', $exception, stack: $this->hydrationStack);
-        }
-    }
-
-        
-    private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AgentSticker(array $payload): \CCT\SDK\Campaign\Data\Options\AgentSticker
-    {
-        $properties = []; 
-        $missingFields = [];
-        try {
-            $value = $payload['enabled'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'enabled';
-                goto after_enabled;
-            }
-
-            static $enabledCaster1;
-
-            if ($enabledCaster1 === null) {
-                $enabledCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
-  0 => 'CCT\\SDK\\Infrastructure\\ValueObject\\Enabled',
-));
-            }
-
-            $value = $enabledCaster1->cast($value, $this);
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'enabled';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Infrastructure⚡️ValueObject⚡️Enabled($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['enabled'] = $value;
-
-            after_enabled:
-
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\Options\AgentSticker', $exception, stack: $this->hydrationStack);
-        }
-
-        if (count($missingFields) > 0) {
-            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Campaign\Data\Options\AgentSticker::class, $missingFields, stack: $this->hydrationStack);
-        }
-
-        try {
-            return new \CCT\SDK\Campaign\Data\Options\AgentSticker(...$properties);
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\Options\AgentSticker', $exception, stack: $this->hydrationStack);
-        }
-    }
-
-        
-    private function hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️CampaignStickers(array $payload): \CCT\SDK\Campaign\Data\Options\CampaignStickers
-    {
-        $properties = []; 
-        $missingFields = [];
-        try {
-            $value = $payload['ad_creative'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'ad_creative';
-                goto after_adCreative;
-            }
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'adCreative';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AdCreativeSticker($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['adCreative'] = $value;
-
-            after_adCreative:
-
-            $value = $payload['agent_sticker'] ?? null;
-
-            if ($value === null) {
-                $missingFields[] = 'agent_sticker';
-                goto after_agentSticker;
-            }
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'agentSticker';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AgentSticker($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['agentSticker'] = $value;
-
-            after_agentSticker:
-
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\Options\CampaignStickers', $exception, stack: $this->hydrationStack);
-        }
-
-        if (count($missingFields) > 0) {
-            throw UnableToHydrateObject::dueToMissingFields(\CCT\SDK\Campaign\Data\Options\CampaignStickers::class, $missingFields, stack: $this->hydrationStack);
-        }
-
-        try {
-            return new \CCT\SDK\Campaign\Data\Options\CampaignStickers(...$properties);
-        } catch (\Throwable $exception) {
-            throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\Options\CampaignStickers', $exception, stack: $this->hydrationStack);
         }
     }
 
@@ -5952,25 +5319,6 @@ class OptimizedMapper implements ObjectMapper
             $properties['afterSoldAction'] = $value;
 
             after_afterSoldAction:
-
-            $value = $payload['campaign_stickers'] ?? null;
-
-            if ($value === null) {
-                goto after_campaignStickers;
-            }
-
-            if (is_array($value)) {
-                try {
-                    $this->hydrationStack[] = 'campaignStickers';
-                    $value = $this->hydrateCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️CampaignStickers($value);
-                } finally {
-                    array_pop($this->hydrationStack);
-                }
-            }
-
-            $properties['campaignStickers'] = $value;
-
-            after_campaignStickers:
 
         } catch (\Throwable $exception) {
             throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\Options\Options', $exception, stack: $this->hydrationStack);
@@ -10335,19 +9683,12 @@ class OptimizedMapper implements ObjectMapper
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookCarousel\FacebookCarouselCardCollection' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookCarousel⚡️FacebookCarouselCardCollection($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookCarousel\FacebookCarouselVariant' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookCarousel⚡️FacebookCarouselVariant($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookCarousel\FacebookCarouselVariants' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookCarousel⚡️FacebookCarouselVariants($object),
-            'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariant' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariant($object),
-            'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariantCollection' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariantCollection($object),
-            'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariants' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariants($object),
-            'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCard' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryCard($object),
-            'CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCardCollection' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryCardCollection($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\Description' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️Description($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\DescriptionCollection' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️DescriptionCollection($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\Heading' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️Heading($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\HeadingCollection' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️HeadingCollection($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\Text' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️Text($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\TextCollection' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️TextCollection($object),
-            'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariant' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAdVariant($object),
-            'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariants' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAdVariants($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAiMultiAdVariant' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAiMultiAdVariant($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAiMultiAdVariants' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAiMultiAdVariants($object),
             'CCT\SDK\Campaign\Data\AdContent\AdVariant\Google\GoogleAdVariant' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Google⚡️GoogleAdVariant($object),
@@ -10392,11 +9733,8 @@ class OptimizedMapper implements ObjectMapper
             'CCT\SDK\Campaign\Data\Metadata\Generic\GenericItem' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Metadata⚡️Generic⚡️GenericItem($object),
             'CCT\SDK\Campaign\Data\Metadata\Generic\GenericItems' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Metadata⚡️Generic⚡️GenericItems($object),
             'CCT\SDK\Campaign\Data\Metadata\Metadata' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Metadata⚡️Metadata($object),
-            'CCT\SDK\Campaign\Data\Options\AdCreativeSticker' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AdCreativeSticker($object),
             'CCT\SDK\Campaign\Data\Options\AdvancedSlideshow' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AdvancedSlideshow($object),
             'CCT\SDK\Campaign\Data\Options\AfterSoldAction' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AfterSoldAction($object),
-            'CCT\SDK\Campaign\Data\Options\AgentSticker' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AgentSticker($object),
-            'CCT\SDK\Campaign\Data\Options\CampaignStickers' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️CampaignStickers($object),
             'CCT\SDK\Campaign\Data\Options\FacebookSlideshow' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️FacebookSlideshow($object),
             'CCT\SDK\Campaign\Data\Options\LocalBoost' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️LocalBoost($object),
             'CCT\SDK\Campaign\Data\Options\NewPrice' => $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️NewPrice($object),
@@ -11497,32 +10835,6 @@ class OptimizedMapper implements ObjectMapper
         $googleResponsiveAdVariants = $googleResponsiveAdVariantsSerializer0->serialize($googleResponsiveAdVariants, $this);
         after_googleResponsiveAdVariants:        $result['google_responsive_ad_variants'] = $googleResponsiveAdVariants;
 
-        
-        $facebookAdVariants = $object->facebookAdVariants;
-
-        if ($facebookAdVariants === null) {
-            goto after_facebookAdVariants;
-        }
-        static $facebookAdVariantsSerializer0;
-
-        if ($facebookAdVariantsSerializer0 === null) {
-            $facebookAdVariantsSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
-  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\AdVariant\\Facebook\\FacebookAdVariants',
-));
-        }
-        
-        $facebookAdVariants = $facebookAdVariantsSerializer0->serialize($facebookAdVariants, $this);
-        after_facebookAdVariants:        $result['facebook_ad_variants'] = $facebookAdVariants;
-
-        
-        $facebookStoryAdVariants = $object->facebookStoryAdVariants;
-
-        if ($facebookStoryAdVariants === null) {
-            goto after_facebookStoryAdVariants;
-        }
-        $facebookStoryAdVariants = $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariants($facebookStoryAdVariants);
-        after_facebookStoryAdVariants:        $result['facebook_story_ad_variants'] = $facebookStoryAdVariants;
-
 
         return $result;
     }
@@ -11644,122 +10956,6 @@ class OptimizedMapper implements ObjectMapper
     }
 
 
-    private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariant(mixed $object): mixed
-    {
-        \assert($object instanceof \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariant);
-        $result = [];
-
-        $cards = $object->cards;
-        static $cardsSerializer0;
-
-        if ($cardsSerializer0 === null) {
-            $cardsSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
-  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\AdVariant\\FacebookStory\\FacebookStoryCardCollection',
-));
-        }
-        
-        $cards = $cardsSerializer0->serialize($cards, $this);
-        after_cards:        $result['cards'] = $cards;
-
-
-        return $result;
-    }
-
-
-    private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariantCollection(mixed $object): mixed
-    {
-        \assert($object instanceof \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariantCollection);
-        $result = [];
-
-        $items = $object->items();
-        static $itemsSerializer0;
-
-        if ($itemsSerializer0 === null) {
-            $itemsSerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
-));
-        }
-        
-        $items = $itemsSerializer0->serialize($items, $this);
-        after_items:        $result['items'] = $items;
-
-
-        return $result;
-    }
-
-
-    private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryAdVariants(mixed $object): mixed
-    {
-        \assert($object instanceof \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryAdVariants);
-        $result = [];
-
-        $variants = $object->variants;
-        static $variantsSerializer0;
-
-        if ($variantsSerializer0 === null) {
-            $variantsSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
-  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\AdVariant\\FacebookStory\\FacebookStoryAdVariantCollection',
-));
-        }
-        
-        $variants = $variantsSerializer0->serialize($variants, $this);
-        after_variants:        $result['variants'] = $variants;
-
-        
-        $enabled = $object->enabled;
-        after_enabled:        $result['enabled'] = $enabled;
-
-        
-        $showForm = $object->showForm;
-        after_showForm:        $result['show_form'] = $showForm;
-
-
-        return $result;
-    }
-
-
-    private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryCard(mixed $object): mixed
-    {
-        \assert($object instanceof \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCard);
-        $result = [];
-
-        $adCreativeId = $object->adCreativeId;
-        after_adCreativeId:        $result['ad_creative_id'] = $adCreativeId;
-
-        
-        $image = $object->image;
-
-        if ($image === null) {
-            goto after_image;
-        }
-        $image = $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️Image⚡️Image($image);
-        after_image:        $result['image'] = $image;
-
-
-        return $result;
-    }
-
-
-    private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookStory⚡️FacebookStoryCardCollection(mixed $object): mixed
-    {
-        \assert($object instanceof \CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookStory\FacebookStoryCardCollection);
-        $result = [];
-
-        $items = $object->items();
-        static $itemsSerializer0;
-
-        if ($itemsSerializer0 === null) {
-            $itemsSerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
-));
-        }
-        
-        $items = $itemsSerializer0->serialize($items, $this);
-        after_items:        $result['items'] = $items;
-
-
-        return $result;
-    }
-
-
     private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️AiMultiVariantPart⚡️Description(mixed $object): mixed
     {
         \assert($object instanceof \CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\AiMultiVariantPart\Description);
@@ -11854,74 +11050,6 @@ class OptimizedMapper implements ObjectMapper
         if ($itemsSerializer0 === null) {
             $itemsSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastListToSingleValueObject(...array (
   0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\AdVariant\\Facebook\\AiMultiVariantPart\\TextCollection',
-));
-        }
-        
-        $items = $itemsSerializer0->serialize($items, $this);
-        after_items:        $result['items'] = $items;
-
-
-        return $result;
-    }
-
-
-    private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAdVariant(mixed $object): mixed
-    {
-        \assert($object instanceof \CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariant);
-        $result = [];
-
-        $heading = $object->heading;
-        after_heading:        $result['heading'] = $heading;
-
-        
-        $text = $object->text;
-        after_text:        $result['text'] = $text;
-
-        
-        $description = $object->description;
-        after_description:        $result['description'] = $description;
-
-        
-        $images = $object->images;
-        static $imagesSerializer0;
-
-        if ($imagesSerializer0 === null) {
-            $imagesSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
-  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\Image\\ImageCollection',
-));
-        }
-        
-        $images = $imagesSerializer0->serialize($images, $this);
-        after_images:        $result['images'] = $images;
-
-        
-        $videos = $object->videos;
-        static $videosSerializer0;
-
-        if ($videosSerializer0 === null) {
-            $videosSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
-  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\Video\\VideoCollection',
-));
-        }
-        
-        $videos = $videosSerializer0->serialize($videos, $this);
-        after_videos:        $result['videos'] = $videos;
-
-
-        return $result;
-    }
-
-
-    private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️Facebook⚡️FacebookAdVariants(mixed $object): mixed
-    {
-        \assert($object instanceof \CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAdVariants);
-        $result = [];
-
-        $items = $object->items();
-        static $itemsSerializer0;
-
-        if ($itemsSerializer0 === null) {
-            $itemsSerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
 ));
         }
         
@@ -13095,28 +12223,6 @@ class OptimizedMapper implements ObjectMapper
     }
 
 
-    private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AdCreativeSticker(mixed $object): mixed
-    {
-        \assert($object instanceof \CCT\SDK\Campaign\Data\Options\AdCreativeSticker);
-        $result = [];
-
-        $enabled = $object->enabled;
-        static $enabledSerializer0;
-
-        if ($enabledSerializer0 === null) {
-            $enabledSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
-  0 => 'CCT\\SDK\\Infrastructure\\ValueObject\\Enabled',
-));
-        }
-        
-        $enabled = $enabledSerializer0->serialize($enabled, $this);
-        after_enabled:        $result['enabled'] = $enabled;
-
-
-        return $result;
-    }
-
-
     private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AdvancedSlideshow(mixed $object): mixed
     {
         \assert($object instanceof \CCT\SDK\Campaign\Data\Options\AdvancedSlideshow);
@@ -13146,47 +12252,6 @@ class OptimizedMapper implements ObjectMapper
 
         $actionType = $object->actionType;
         $actionType = $actionType->value;        after_actionType:        $result['action_type'] = $actionType;
-
-
-        return $result;
-    }
-
-
-    private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AgentSticker(mixed $object): mixed
-    {
-        \assert($object instanceof \CCT\SDK\Campaign\Data\Options\AgentSticker);
-        $result = [];
-
-        $enabled = $object->enabled;
-        static $enabledSerializer0;
-
-        if ($enabledSerializer0 === null) {
-            $enabledSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
-  0 => 'CCT\\SDK\\Infrastructure\\ValueObject\\Enabled',
-));
-        }
-        
-        $enabled = $enabledSerializer0->serialize($enabled, $this);
-        after_enabled:        $result['enabled'] = $enabled;
-
-
-        return $result;
-    }
-
-
-    private function serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️CampaignStickers(mixed $object): mixed
-    {
-        \assert($object instanceof \CCT\SDK\Campaign\Data\Options\CampaignStickers);
-        $result = [];
-
-        $adCreative = $object->adCreative;
-        $adCreative = $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AdCreativeSticker($adCreative);
-        after_adCreative:        $result['ad_creative'] = $adCreative;
-
-        
-        $agentSticker = $object->agentSticker;
-        $agentSticker = $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AgentSticker($agentSticker);
-        after_agentSticker:        $result['agent_sticker'] = $agentSticker;
 
 
         return $result;
@@ -13307,15 +12372,6 @@ class OptimizedMapper implements ObjectMapper
         }
         $afterSoldAction = $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️AfterSoldAction($afterSoldAction);
         after_afterSoldAction:        $result['after_sold_action'] = $afterSoldAction;
-
-        
-        $campaignStickers = $object->campaignStickers;
-
-        if ($campaignStickers === null) {
-            goto after_campaignStickers;
-        }
-        $campaignStickers = $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️Options⚡️CampaignStickers($campaignStickers);
-        after_campaignStickers:        $result['campaign_stickers'] = $campaignStickers;
 
 
         return $result;
