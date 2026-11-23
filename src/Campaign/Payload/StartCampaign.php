@@ -16,18 +16,7 @@ final class StartCampaign extends AbstractMulti
     public function __construct(
         #[CastToSingleValueObject(CampaignFlowId::class)]
         public readonly CampaignFlowId $campaignFlowUuid,
-        public readonly ?Metadata $metadata = null,
-        public readonly ?string $dataImportId = null
+        public readonly ?Metadata $metadata = null
     ) {
-    }
-
-    public function toArray(): array
-    {
-        $data = parent::toArray();
-        if (null === $this->dataImportId) {
-            unset($data['data_import_id']);
-        }
-
-        return $data;
     }
 }
