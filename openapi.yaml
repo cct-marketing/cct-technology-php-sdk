@@ -4,35 +4,6 @@ info:
   description: |
     CCT Technology API for managing advertising campaigns across multiple platforms.
     This API allows you to create, manage, and analyze campaigns on Facebook, Google, LinkedIn, and Twitter.
-
-    Customer reads and flow-definition support target upcoming SDK 0.2.18, which is not released yet.
-    The SDK supports PHP >= 8.1; its tests have only been exercised on PHP 8.3 and 8.4.
-    Provider membership/order and protected-payload evidence, remaining monolith authorization observations,
-    full Campaign Wizard error captures, deployed SDK-token access/reachability and fresh/shared scope outcomes
-    are separate outstanding integration obligations, not closed by documentation or mocks.
-
-    SDK customer_host and campaign_wizard_host values are origins without route prefixes. SDK monolith calls
-    add /api-v2; monolith operation servers here already include it. An explicit non-null campaign_wizard_host
-    applies to both flow methods. Null/omitted host uses the mode default; null/omitted mode is SANDBOX.
-    Campaign Wizard defaults are https://cw-api-staging.cct.marketing (SANDBOX) and https://cw-api.cct.marketing
-    (LIVE); customer defaults are https://staging.cct-marketing.com and https://tool.cct-marketing.com respectively.
-    Empty-string hosts retain existing validation and are not null aliases. Existing provider operation servers
-    are preserved; no runtime reachability or deployed authorization is inferred from their URLs.
-
-    See README.md for SDK member types, precise exceptions and the exhaustive Category match upgrade note.
-    The three new SDK methods classify actual 404 before reading any body as NotFoundException (an
-    ApiRequestException implementing ApiExceptionInterface), other non-200 as InvalidStatusCodeException,
-    transport failures as ApiRequestException, and malformed/invalid required successful data as
-    SerializationErrorException preserving cause. Caller-created invalid value objects and programming errors
-    are outside normalization. Existing methods retain their exception behavior, including applicable escaping
-    JsonException/assertion failures; no universal ApiExceptionInterface guarantee is made.
-
-    Roll out provider first, SDK next, dependent consumer last after target authentication checks. Both ET-7370
-    and ET-7371 must be merged before a v0.2.18 tag; required verification, later Test Report and release
-    authorization remain outstanding. No merge/deployment/release chronology is claimed. Roll back by disabling
-    dependent consumer use and returning it to the previous SDK first; revert provider additions only once no
-    enabled consumer relies on them. Missing old-provider routes do not guarantee 404 (actual 500 remains a
-    status error); old successful detail lacking required additions fails serialization, never partial success.
   version: 1.0.0
   contact:
     name: CCT Marketing
