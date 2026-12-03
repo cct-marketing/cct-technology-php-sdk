@@ -9,11 +9,20 @@ use CCT\SDK\Infrastructure\ValueObject\AbstractCollection;
 
 final class FacebookCarouselVariants extends AbstractCollection
 {
+    /**
+     * @param FacebookCarouselVariant[] $items
+     */
+    public function __construct(array $items)
+    {
+        parent::__construct($items);
+    }
+
     public function withImages(ImageCollection $images): self
     {
-        $items = array_map(static function (FacebookCarouselVariant $facebookCarouselVariant) use ($images) {
-            return $facebookCarouselVariant->withImages($images);
-        }, $this->items);
+        $items = array_map(
+            static fn (FacebookCarouselVariant $facebookCarouselVariant): FacebookCarouselVariant => $facebookCarouselVariant->withImages($images),
+            $this->items
+        );
 
         return self::fromItems(...$items);
     }

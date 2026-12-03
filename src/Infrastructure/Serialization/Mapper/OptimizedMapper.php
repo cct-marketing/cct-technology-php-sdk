@@ -2180,6 +2180,15 @@ class OptimizedMapper implements ObjectMapper
                 goto after_items;
             }
 
+            if (is_array($value[array_key_first($value)] ?? false)) {
+                try {
+                    $this->hydrationStack[] = 'items';
+                    $value = $this->hydrateObjects('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookCarousel\FacebookCarouselCard', $value)->toArray();
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
             $properties['items'] = $value;
 
             after_items:
@@ -2223,6 +2232,16 @@ class OptimizedMapper implements ObjectMapper
                 goto after_cardCollection;
             }
 
+            static $cardCollectionCaster1;
+
+            if ($cardCollectionCaster1 === null) {
+                $cardCollectionCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
+  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\AdVariant\\FacebookCarousel\\FacebookCarouselCardCollection',
+));
+            }
+
+            $value = $cardCollectionCaster1->cast($value, $this);
+
             if (is_array($value)) {
                 try {
                     $this->hydrationStack[] = 'cardCollection';
@@ -2262,6 +2281,15 @@ class OptimizedMapper implements ObjectMapper
             if ($value === null) {
                 $missingFields[] = 'items';
                 goto after_items;
+            }
+
+            if (is_array($value[array_key_first($value)] ?? false)) {
+                try {
+                    $this->hydrationStack[] = 'items';
+                    $value = $this->hydrateObjects('CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookCarousel\FacebookCarouselVariant', $value)->toArray();
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
             }
 
             $properties['items'] = $value;
@@ -7226,6 +7254,27 @@ class OptimizedMapper implements ObjectMapper
 
             after_currency:
 
+            $value = $payload['active'] ?? null;
+
+            if ($value === null) {
+                $missingFields[] = 'active';
+                goto after_active;
+            }
+
+            $properties['active'] = $value;
+
+            after_active:
+
+            $value = $payload['agency_identifier'] ?? null;
+
+            if ($value === null) {
+                goto after_agencyIdentifier;
+            }
+
+            $properties['agencyIdentifier'] = $value;
+
+            after_agencyIdentifier:
+
         } catch (\Throwable $exception) {
             throw UnableToHydrateObject::dueToError('CCT\SDK\Customer\Response\CustomerDetail', $exception, stack: $this->hydrationStack);
         }
@@ -10860,7 +10909,15 @@ class OptimizedMapper implements ObjectMapper
 
         
         $cardCollection = $object->cardCollection;
-        $cardCollection = $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️AdVariant⚡️FacebookCarousel⚡️FacebookCarouselCardCollection($cardCollection);
+        static $cardCollectionSerializer0;
+
+        if ($cardCollectionSerializer0 === null) {
+            $cardCollectionSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject(...array (
+  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\AdVariant\\FacebookCarousel\\FacebookCarouselCardCollection',
+));
+        }
+        
+        $cardCollection = $cardCollectionSerializer0->serialize($cardCollection, $this);
         after_cardCollection:        $result['card_collection'] = $cardCollection;
 
 
@@ -13301,6 +13358,18 @@ class OptimizedMapper implements ObjectMapper
         $currency = $this->serializeObjectCCT⚡️SDK⚡️CampaignFlow⚡️Data⚡️Currency($currency);
         after_currency:        $result['currency'] = $currency;
 
+        
+        $agencyIdentifier = $object->agencyIdentifier();
+
+        if ($agencyIdentifier === null) {
+            goto after_agencyIdentifier;
+        }
+        after_agencyIdentifier:        $result['agency_identifier'] = $agencyIdentifier;
+
+        
+        $isActive = $object->isActive();
+        after_isActive:        $result['is_active'] = $isActive;
+
 
         return $result;
     }
@@ -14121,26 +14190,6 @@ class OptimizedMapper implements ObjectMapper
         \assert($object instanceof \CCT\SDK\MediaManagement\ViewModel\MediaDocument);
         $result = [];
 
-        $toArray = $object->toArray();
-        static $toArraySerializer0;
-
-        if ($toArraySerializer0 === null) {
-            $toArraySerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
-));
-        }
-        
-        $toArray = $toArraySerializer0->serialize($toArray, $this);
-        after_toArray:        $result['to_array'] = $toArray;
-
-        
-        $__toString = $object->__toString();
-        after___toString:        $result['__to_string'] = $__toString;
-
-        
-        $toString = $object->toString();
-        after_toString:        $result['to_string'] = $toString;
-
-        
         $id = $object->id();
         after_id:        $result['id'] = $id;
 
@@ -14232,6 +14281,26 @@ class OptimizedMapper implements ObjectMapper
             goto after_originalUri;
         }
         after_originalUri:        $result['original_uri'] = $originalUri;
+
+        
+        $toArray = $object->toArray();
+        static $toArraySerializer0;
+
+        if ($toArraySerializer0 === null) {
+            $toArraySerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
+));
+        }
+        
+        $toArray = $toArraySerializer0->serialize($toArray, $this);
+        after_toArray:        $result['to_array'] = $toArray;
+
+        
+        $__toString = $object->__toString();
+        after___toString:        $result['__to_string'] = $__toString;
+
+        
+        $toString = $object->toString();
+        after_toString:        $result['to_string'] = $toString;
 
         
         $baseMedia = $object->baseMedia;

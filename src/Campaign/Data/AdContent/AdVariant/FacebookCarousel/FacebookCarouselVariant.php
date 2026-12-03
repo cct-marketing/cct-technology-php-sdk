@@ -6,14 +6,18 @@ namespace CCT\SDK\Campaign\Data\AdContent\AdVariant\FacebookCarousel;
 
 use CCT\SDK\Campaign\Data\AdContent\Image\ImageCollection;
 use CCT\SDK\Infrastructure\Assert\Assertion;
+use CCT\SDK\Infrastructure\Serialization\Caster\CastToCollectionObject;
 use CCT\SDK\Infrastructure\ValueObject\AbstractMulti;
 use EventSauce\ObjectHydrator\MapperSettings;
 
 #[MapperSettings(serializePublicMethods: false)]
 final class FacebookCarouselVariant extends AbstractMulti
 {
-    public function __construct(public readonly string $text, public readonly FacebookCarouselCardCollection $cardCollection)
-    {
+    public function __construct(
+        public readonly string $text,
+        #[CastToCollectionObject(FacebookCarouselCardCollection::class)]
+        public readonly FacebookCarouselCardCollection $cardCollection
+    ) {
         $this->guard($text);
     }
 
