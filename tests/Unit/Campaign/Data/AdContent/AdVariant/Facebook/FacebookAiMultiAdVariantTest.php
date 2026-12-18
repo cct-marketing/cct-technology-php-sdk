@@ -9,6 +9,7 @@ use CCT\SDK\Campaign\Data\AdContent\AdVariant\Facebook\FacebookAiMultiAdVariant;
 use CCT\SDK\Campaign\Data\AdContent\Image\ImageCollection;
 use CCT\SDK\Campaign\Data\AdContent\Video\VideoCollection;
 use CCT\SDK\Exception\SerializationErrorException;
+use CCT\SDK\Tests\Unit\Campaign\Data\AdContent\Video\VideoDataFactory;
 use PHPUnit\Framework\TestCase;
 
 class FacebookAiMultiAdVariantTest extends TestCase
@@ -61,6 +62,18 @@ class FacebookAiMultiAdVariantTest extends TestCase
 
         $adVariant = FacebookAiMultiAdVariant::fromArray($data);
 
+        $this->assertEquals($data, $adVariant->toArray());
+    }
+
+    public function testToArrayWithVideos(): void
+    {
+        $data = FacebookAiMultiAdVariantData::dataWithOverride([
+            'videos' => [VideoDataFactory::dataWithOverride()],
+        ]);
+
+        $adVariant = FacebookAiMultiAdVariant::fromArray($data);
+
+        $this->assertSame(1, $adVariant->videos?->count());
         $this->assertEquals($data, $adVariant->toArray());
     }
 }

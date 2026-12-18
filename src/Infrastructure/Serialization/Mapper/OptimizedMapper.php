@@ -3778,6 +3778,16 @@ class OptimizedMapper implements ObjectMapper
                 goto after_videoUrl;
             }
 
+            static $videoUrlCaster1;
+
+            if ($videoUrlCaster1 === null) {
+                $videoUrlCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Infrastructure\\ValueObject\\Uri',
+));
+            }
+
+            $value = $videoUrlCaster1->cast($value, $this);
+
             if (is_array($value)) {
                 try {
                     $this->hydrationStack[] = 'videoUrl';
@@ -3798,6 +3808,16 @@ class OptimizedMapper implements ObjectMapper
                 goto after_uuid;
             }
 
+            static $uuidCaster1;
+
+            if ($uuidCaster1 === null) {
+                $uuidCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\Video\\VideoId',
+));
+            }
+
+            $value = $uuidCaster1->cast($value, $this);
+
             if (is_array($value)) {
                 try {
                     $this->hydrationStack[] = 'uuid';
@@ -3810,6 +3830,35 @@ class OptimizedMapper implements ObjectMapper
             $properties['uuid'] = $value;
 
             after_uuid:
+
+            $value = $payload['poster_url'] ?? null;
+
+            if ($value === null) {
+                goto after_posterUrl;
+            }
+
+            static $posterUrlCaster1;
+
+            if ($posterUrlCaster1 === null) {
+                $posterUrlCaster1 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Infrastructure\\ValueObject\\Uri',
+));
+            }
+
+            $value = $posterUrlCaster1->cast($value, $this);
+
+            if (is_array($value)) {
+                try {
+                    $this->hydrationStack[] = 'posterUrl';
+                    $value = $this->hydrateCCT⚡️SDK⚡️Infrastructure⚡️ValueObject⚡️Uri($value);
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
+            }
+
+            $properties['posterUrl'] = $value;
+
+            after_posterUrl:
 
         } catch (\Throwable $exception) {
             throw UnableToHydrateObject::dueToError('CCT\SDK\Campaign\Data\AdContent\Video\Video', $exception, stack: $this->hydrationStack);
@@ -3837,6 +3886,15 @@ class OptimizedMapper implements ObjectMapper
             if ($value === null) {
                 $missingFields[] = 'items';
                 goto after_items;
+            }
+
+            if (is_array($value[array_key_first($value)] ?? false)) {
+                try {
+                    $this->hydrationStack[] = 'items';
+                    $value = $this->hydrateObjects('CCT\SDK\Campaign\Data\AdContent\Video\Video', $value)->toArray();
+                } finally {
+                    array_pop($this->hydrationStack);
+                }
             }
 
             $properties['items'] = $value;
@@ -10981,13 +11039,46 @@ class OptimizedMapper implements ObjectMapper
         $result = [];
 
         $videoUrl = $object->videoUrl;
-        $videoUrl = $this->serializeObjectCCT⚡️SDK⚡️Infrastructure⚡️ValueObject⚡️Uri($videoUrl);
+        static $videoUrlSerializer0;
+
+        if ($videoUrlSerializer0 === null) {
+            $videoUrlSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Infrastructure\\ValueObject\\Uri',
+));
+        }
+        
+        $videoUrl = $videoUrlSerializer0->serialize($videoUrl, $this);
         after_videoUrl:        $result['video_url'] = $videoUrl;
 
         
         $uuid = $object->uuid;
-        $uuid = $this->serializeObjectCCT⚡️SDK⚡️Campaign⚡️Data⚡️AdContent⚡️Video⚡️VideoId($uuid);
+        static $uuidSerializer0;
+
+        if ($uuidSerializer0 === null) {
+            $uuidSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Campaign\\Data\\AdContent\\Video\\VideoId',
+));
+        }
+        
+        $uuid = $uuidSerializer0->serialize($uuid, $this);
         after_uuid:        $result['uuid'] = $uuid;
+
+        
+        $posterUrl = $object->posterUrl;
+
+        if ($posterUrl === null) {
+            goto after_posterUrl;
+        }
+        static $posterUrlSerializer0;
+
+        if ($posterUrlSerializer0 === null) {
+            $posterUrlSerializer0 = new \CCT\SDK\Infrastructure\Serialization\Caster\CastToSingleValueObject(...array (
+  0 => 'CCT\\SDK\\Infrastructure\\ValueObject\\Uri',
+));
+        }
+        
+        $posterUrl = $posterUrlSerializer0->serialize($posterUrl, $this);
+        after_posterUrl:        $result['poster_url'] = $posterUrl;
 
 
         return $result;
@@ -10998,6 +11089,17 @@ class OptimizedMapper implements ObjectMapper
     {
         \assert($object instanceof \CCT\SDK\Campaign\Data\AdContent\Video\VideoCollection);
         $result = [];
+
+        $items = $object->items();
+        static $itemsSerializer0;
+
+        if ($itemsSerializer0 === null) {
+            $itemsSerializer0 = new \EventSauce\ObjectHydrator\PropertySerializers\SerializeArrayItems(...array (
+));
+        }
+        
+        $items = $itemsSerializer0->serialize($items, $this);
+        after_items:        $result['items'] = $items;
 
 
         return $result;
