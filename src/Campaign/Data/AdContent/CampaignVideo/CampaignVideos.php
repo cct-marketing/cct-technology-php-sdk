@@ -18,4 +18,9 @@ final class CampaignVideos extends AbstractMulti
         public readonly bool $userSelected = true
     ) {
     }
+
+    public static function fromVideos(VideoCollection $videos): self
+    {
+        return new self($videos);
+    }
 }
